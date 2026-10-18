@@ -26,5 +26,13 @@ namespace ProjeNesne
         {
 
         }
+        private void rbBirim_CheckedChanged(object sender, EventArgs e)
+        {
+            if (rbAdet.Checked || rbKg.Checked)
+            {
+                textBox1.Enabled = true;
+                textBox1.Focus(); // 
+            }
+        }
     }
 }
