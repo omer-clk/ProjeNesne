@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Text;
+using System.Windows.Forms;
+
+namespace ProjeNesne
+{
+    public partial class OgrenciForm : Form
+    {
+        public OgrenciForm()
+        {
+            InitializeComponent();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            Form1 giris = new Form1();
+            giris.Show();
+            this.Close();
+        }
+    }
+}
