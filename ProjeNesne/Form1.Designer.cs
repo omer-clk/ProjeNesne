@@ -21,170 +21,170 @@ namespace ProjeNesne
 
         private void InitializeComponent()
         {
-            this.label1 = new System.Windows.Forms.Label();
-            this.txtKullaniciAdi = new System.Windows.Forms.Label();
-            this.txtSifre = new System.Windows.Forms.Label();
-            this.rbOgrenci = new System.Windows.Forms.RadioButton();
-            this.rbAdmin = new System.Windows.Forms.RadioButton();
-            this.button1 = new System.Windows.Forms.Button();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.button2 = new System.Windows.Forms.Button();
-            this.button3 = new System.Windows.Forms.Button();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.panel1.SuspendLayout();
-            this.SuspendLayout();
+            label1 = new Label();
+            txtKullaniciAdi = new Label();
+            txtSifre = new Label();
+            rbOgrenci = new RadioButton();
+            rbAdmin = new RadioButton();
+            button1 = new Button();
+            textBox1 = new TextBox();
+            textBox2 = new TextBox();
+            button2 = new Button();
+            button3 = new Button();
+            panel1 = new Panel();
+            panel1.SuspendLayout();
+            SuspendLayout();
             // 
             // label1
             // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 162);
-            this.label1.ForeColor = System.Drawing.Color.DarkSlateGray;
-            this.label1.Location = new System.Drawing.Point(30, 40);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(391, 21);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "Kampüs Sıfır Atık ve Karbon Ayak İzi Takip Sistemi";
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            label1.ForeColor = Color.DarkSlateBlue;
+            label1.Location = new Point(30, 40);
+            label1.Name = "label1";
+            label1.Size = new Size(391, 21);
+            label1.TabIndex = 0;
+            label1.Text = "Kampüs Sıfır Atık ve Karbon Ayak İzi Takip Sistemi";
             // 
             // txtKullaniciAdi
             // 
-            this.txtKullaniciAdi.AutoSize = true;
-            this.txtKullaniciAdi.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 162);
-            this.txtKullaniciAdi.ForeColor = System.Drawing.Color.DimGray;
-            this.txtKullaniciAdi.Location = new System.Drawing.Point(40, 110);
-            this.txtKullaniciAdi.Name = "txtKullaniciAdi";
-            this.txtKullaniciAdi.Size = new System.Drawing.Size(155, 17);
-            this.txtKullaniciAdi.TabIndex = 0;
-            this.txtKullaniciAdi.Text = "Kullanıcı Adı / E-Posta";
+            txtKullaniciAdi.AutoSize = true;
+            txtKullaniciAdi.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            txtKullaniciAdi.ForeColor = Color.DimGray;
+            txtKullaniciAdi.Location = new Point(40, 110);
+            txtKullaniciAdi.Name = "txtKullaniciAdi";
+            txtKullaniciAdi.Size = new Size(146, 17);
+            txtKullaniciAdi.TabIndex = 0;
+            txtKullaniciAdi.Text = "Kullanıcı Adı / E-Posta";
             // 
             // txtSifre
             // 
-            this.txtSifre.AutoSize = true;
-            this.txtSifre.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 162);
-            this.txtSifre.ForeColor = System.Drawing.Color.DimGray;
-            this.txtSifre.Location = new System.Drawing.Point(40, 185);
-            this.txtSifre.Name = "txtSifre";
-            this.txtSifre.Size = new System.Drawing.Size(37, 17);
-            this.txtSifre.TabIndex = 1;
-            this.txtSifre.Text = "Şifre";
+            txtSifre.AutoSize = true;
+            txtSifre.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            txtSifre.ForeColor = Color.DimGray;
+            txtSifre.Location = new Point(40, 185);
+            txtSifre.Name = "txtSifre";
+            txtSifre.Size = new Size(36, 17);
+            txtSifre.TabIndex = 1;
+            txtSifre.Text = "Şifre";
             // 
             // rbOgrenci
             // 
-            this.rbOgrenci.AutoSize = true;
-            this.rbOgrenci.ForeColor = System.Drawing.Color.DimGray;
-            this.rbOgrenci.Location = new System.Drawing.Point(40, 255);
-            this.rbOgrenci.Name = "rbOgrenci";
-            this.rbOgrenci.Size = new System.Drawing.Size(83, 25);
-            this.rbOgrenci.TabIndex = 2;
-            this.rbOgrenci.TabStop = true;
-            this.rbOgrenci.Text = "Öğrenci";
-            this.rbOgrenci.UseVisualStyleBackColor = true;
+            rbOgrenci.AutoSize = true;
+            rbOgrenci.ForeColor = Color.DimGray;
+            rbOgrenci.Location = new Point(40, 255);
+            rbOgrenci.Name = "rbOgrenci";
+            rbOgrenci.Size = new Size(83, 25);
+            rbOgrenci.TabIndex = 2;
+            rbOgrenci.TabStop = true;
+            rbOgrenci.Text = "Öğrenci";
+            rbOgrenci.UseVisualStyleBackColor = true;
             // 
             // rbAdmin
             // 
-            this.rbAdmin.AutoSize = true;
-            this.rbAdmin.ForeColor = System.Drawing.Color.DimGray;
-            this.rbAdmin.Location = new System.Drawing.Point(160, 255);
-            this.rbAdmin.Name = "rbAdmin";
-            this.rbAdmin.Size = new System.Drawing.Size(74, 25);
-            this.rbAdmin.TabIndex = 3;
-            this.rbAdmin.TabStop = true;
-            this.rbAdmin.Text = "Admin";
-            this.rbAdmin.UseVisualStyleBackColor = true;
+            rbAdmin.AutoSize = true;
+            rbAdmin.ForeColor = Color.DimGray;
+            rbAdmin.Location = new Point(160, 255);
+            rbAdmin.Name = "rbAdmin";
+            rbAdmin.Size = new Size(74, 25);
+            rbAdmin.TabIndex = 3;
+            rbAdmin.TabStop = true;
+            rbAdmin.Text = "Admin";
+            rbAdmin.UseVisualStyleBackColor = true;
             // 
             // button1
             // 
-            this.button1.BackColor = System.Drawing.Color.ForestGreen;
-            this.button1.FlatAppearance.BorderSize = 0;
-            this.button1.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button1.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 162);
-            this.button1.ForeColor = System.Drawing.Color.White;
-            this.button1.Location = new System.Drawing.Point(40, 305);
-            this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(370, 45);
-            this.button1.TabIndex = 2;
-            this.button1.Text = "Giriş Yap";
-            this.button1.UseVisualStyleBackColor = false;
+            button1.BackColor = Color.ForestGreen;
+            button1.FlatAppearance.BorderSize = 0;
+            button1.FlatStyle = FlatStyle.Flat;
+            button1.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 162);
+            button1.ForeColor = Color.White;
+            button1.Location = new Point(40, 305);
+            button1.Name = "button1";
+            button1.Size = new Size(370, 45);
+            button1.TabIndex = 2;
+            button1.Text = "Giriş Yap";
+            button1.UseVisualStyleBackColor = false;
             // 
             // textBox1
             // 
-            this.textBox1.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.textBox1.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.textBox1.Location = new System.Drawing.Point(40, 135);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(370, 29);
-            this.textBox1.TabIndex = 2;
+            textBox1.BorderStyle = BorderStyle.FixedSingle;
+            textBox1.Font = new Font("Segoe UI", 12F);
+            textBox1.Location = new Point(40, 135);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(370, 29);
+            textBox1.TabIndex = 2;
             // 
             // textBox2
             // 
-            this.textBox2.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.textBox2.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.textBox2.Location = new System.Drawing.Point(40, 210);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.PasswordChar = '•';
-            this.textBox2.Size = new System.Drawing.Size(370, 29);
-            this.textBox2.TabIndex = 4;
+            textBox2.BorderStyle = BorderStyle.FixedSingle;
+            textBox2.Font = new Font("Segoe UI", 12F);
+            textBox2.Location = new Point(40, 210);
+            textBox2.Name = "textBox2";
+            textBox2.PasswordChar = '•';
+            textBox2.Size = new Size(370, 29);
+            textBox2.TabIndex = 4;
             // 
             // button2
             // 
-            this.button2.BackColor = System.Drawing.Color.IndianRed;
-            this.button2.FlatAppearance.BorderSize = 0;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.button2.ForeColor = System.Drawing.Color.White;
-            this.button2.Location = new System.Drawing.Point(235, 365);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(175, 35);
-            this.button2.TabIndex = 5;
-            this.button2.Text = "Çıkış";
-            this.button2.UseVisualStyleBackColor = false;
+            button2.BackColor = Color.IndianRed;
+            button2.FlatAppearance.BorderSize = 0;
+            button2.FlatStyle = FlatStyle.Flat;
+            button2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            button2.ForeColor = Color.White;
+            button2.Location = new Point(235, 365);
+            button2.Name = "button2";
+            button2.Size = new Size(175, 35);
+            button2.TabIndex = 5;
+            button2.Text = "Çıkış";
+            button2.UseVisualStyleBackColor = false;
             // 
             // button3
             // 
-            this.button3.BackColor = System.Drawing.Color.MidnightBlue;
-            this.button3.FlatAppearance.BorderSize = 0;
-            this.button3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button3.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-            this.button3.ForeColor = System.Drawing.Color.White;
-            this.button3.Location = new System.Drawing.Point(40, 365);
-            this.button3.Name = "button3";
-            this.button3.Size = new System.Drawing.Size(175, 35);
-            this.button3.TabIndex = 6;
-            this.button3.Text = "Hakkında";
-            this.button3.UseVisualStyleBackColor = false;
+            button3.BackColor = Color.MidnightBlue;
+            button3.FlatAppearance.BorderSize = 0;
+            button3.FlatStyle = FlatStyle.Flat;
+            button3.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            button3.ForeColor = Color.White;
+            button3.Location = new Point(40, 365);
+            button3.Name = "button3";
+            button3.Size = new Size(175, 35);
+            button3.TabIndex = 6;
+            button3.Text = "Hakkında";
+            button3.UseVisualStyleBackColor = false;
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.Color.White;
-            this.panel1.Controls.Add(this.button3);
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Controls.Add(this.txtKullaniciAdi);
-            this.panel1.Controls.Add(this.button2);
-            this.panel1.Controls.Add(this.txtSifre);
-            this.panel1.Controls.Add(this.textBox2);
-            this.panel1.Controls.Add(this.rbOgrenci);
-            this.panel1.Controls.Add(this.textBox1);
-            this.panel1.Controls.Add(this.rbAdmin);
-            this.panel1.Controls.Add(this.button1);
-            this.panel1.Location = new System.Drawing.Point(50, 60);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(450, 440);
-            this.panel1.TabIndex = 2;
+            panel1.BackColor = Color.White;
+            panel1.Controls.Add(button3);
+            panel1.Controls.Add(label1);
+            panel1.Controls.Add(txtKullaniciAdi);
+            panel1.Controls.Add(button2);
+            panel1.Controls.Add(txtSifre);
+            panel1.Controls.Add(textBox2);
+            panel1.Controls.Add(rbOgrenci);
+            panel1.Controls.Add(textBox1);
+            panel1.Controls.Add(rbAdmin);
+            panel1.Controls.Add(button1);
+            panel1.Location = new Point(50, 60);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(450, 440);
+            panel1.TabIndex = 2;
             // 
             // Form1
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 21F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.LightGray;
-            this.ClientSize = new System.Drawing.Size(550, 560);
-            this.Controls.Add(this.panel1);
-            this.Font = new System.Drawing.Font("Segoe UI", 12F);
-            this.Name = "Form1";
-            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Sıfır Atık Takip Sistemi";
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
-            this.ResumeLayout(false);
+            AutoScaleDimensions = new SizeF(9F, 21F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.LightGray;
+            ClientSize = new Size(550, 560);
+            Controls.Add(panel1);
+            Font = new Font("Segoe UI", 12F);
+            Name = "Form1";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Sıfır Atık Takip Sistemi";
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
+            ResumeLayout(false);
 
         }
 
