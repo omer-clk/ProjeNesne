@@ -34,5 +34,21 @@ namespace ProjeNesne
                 textBox1.Focus(); // 
             }
         }
+
+        private void button2_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnOdulRehberi_Click(object sender, EventArgs e)
+        {
+            string mesaj = "🌱 Kampüs Sıfır Atık - Puan & Ödül Rehberi\n\n" +
+                   "• 10 Puan = 1 TL değerindedir.\n" +
+                   "• Biriken puanlarınızla TEMA fidan bağışı, yemekhane indirimi veya kütüphane kahve kuponu alabilirsiniz.\n\n" +
+                   "ℹ️ Not: Bakiyeniz 200 TL (2000 Puan) barajını aştığında Öğrenci İşleri birimine başvurarak talebinizi iletebilirsiniz.";
+
+            MessageBox.Show(mesaj, "Ödül & Bağış Bilgilendirmesi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
     }
 }
+

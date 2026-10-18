@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="Proje.Kullanicilar/Proje.Kullanicilar.csproj" Id="e87510cf-b136-438c-a5f5-58472c13680f" />
   <Project Path="ProjeNesne/ProjeNesne.csproj" />
 </Solution>
