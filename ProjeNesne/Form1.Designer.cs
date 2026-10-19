@@ -58,8 +58,8 @@ namespace ProjeNesne
             panelCard.Controls.Add(lblTitle);
             panelCard.Controls.Add(btnTabGiris);
             panelCard.Controls.Add(btnTabKayit);
-            panelCard.Controls.Add(pnlKayit);
             panelCard.Controls.Add(pnlGiris);
+            panelCard.Controls.Add(pnlKayit);
             panelCard.Location = new Point(40, 25);
             panelCard.Name = "panelCard";
             panelCard.Size = new Size(380, 560);

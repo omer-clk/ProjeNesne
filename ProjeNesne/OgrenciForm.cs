@@ -30,8 +30,8 @@ namespace ProjeNesne
         {
             if (rbAdet.Checked || rbKg.Checked)
             {
-                textBox1.Enabled = true;
-                textBox1.Focus(); // 
+                txtMiktar.Enabled = true;
+                txtMiktar.Focus(); // 
             }
         }
 
@@ -48,6 +48,16 @@ namespace ProjeNesne
                    "ℹ️ Not: Bakiyeniz 200 TL (2000 Puan) barajını aştığında Öğrenci İşleri birimine başvurarak talebinizi iletebilirsiniz.";
 
             MessageBox.Show(mesaj, "Ödül & Bağış Bilgilendirmesi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private void txtMiktar_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cmbAtikTuru_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
