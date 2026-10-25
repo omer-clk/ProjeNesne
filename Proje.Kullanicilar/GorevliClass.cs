@@ -19,7 +19,6 @@ namespace Proje.Kullanicilar
             get => _gorevliTipi;
             set
             {
-                // Boşsa varsayılan bir unvan 
                 if (string.IsNullOrWhiteSpace(value))
                     _gorevliTipi = "Saha Personeli";
                 else
