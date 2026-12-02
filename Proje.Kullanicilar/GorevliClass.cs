@@ -18,7 +18,7 @@ namespace Proje.Kullanicilar
                 }
                 else
                 {
-                    value = _gorevYeri.Trim();
+                    _gorevYeri = value.Trim();
                 }
             }
         }
