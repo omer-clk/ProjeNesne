@@ -7,16 +7,25 @@ namespace Proje.Kullanicilar
     public class GorevliClass : KullaniciClass
     {
         private string _gorevYeri;
-        private string _gorevliTipi;
         public string GorevYeri
         {
-            get => _gorevYeri;
-            set => _gorevYeri = value?.Trim();
+            get {return _gorevYeri; }
+            set
+            {
+                if(string.IsNullOrWhiteSpace(_gorevYeri))
+                {
+                    throw new ArgumentException("Görev yeri Boş bırakılamaz");
+                }
+                else
+                {
+                    value = _gorevYeri.Trim();
+                }
+            }
         }
-
+        private string _gorevliTipi;
         public string GorevliTipi
         {
-            get => _gorevliTipi;
+            get { return _gorevliTipi; }
             set
             {
                 if (string.IsNullOrWhiteSpace(value))
@@ -36,8 +45,12 @@ namespace Proje.Kullanicilar
         public GorevliClass(string kullaniciAdi, string sifre, string adSoyad, string gorevYeri, string gorevliTipi = "Saha Personeli")
             : base(kullaniciAdi, sifre, adSoyad)
         {
-            GorevYeri = gorevYeri;
-            GorevliTipi = gorevliTipi;
+            this.GorevYeri = gorevYeri;
+            this.GorevliTipi = gorevliTipi;
+        }
+        public override string BilgiGoster()
+        {
+            return $"{base.BilgiGoster()} | Görev: {GorevliTipi} | Yer: {GorevYeri}";
         }
     }
 }
