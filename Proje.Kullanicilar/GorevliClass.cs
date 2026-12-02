@@ -12,7 +12,7 @@ namespace Proje.Kullanicilar
             get {return _gorevYeri; }
             set
             {
-                if(string.IsNullOrWhiteSpace(_gorevYeri))
+                if(string.IsNullOrWhiteSpace(value))
                 {
                     throw new ArgumentException("Görev yeri Boş bırakılamaz");
                 }
