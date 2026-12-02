@@ -46,16 +46,20 @@ namespace Proje.Kullanicilar
             get => _kurtarilanSu;
             set => _kurtarilanSu = value < 0 ? 0 : value;
         }
-        private string _talepDurumu;
-        public string TalepDurumu
+        // durum dışarıdan değiştirilemiyor, sadece Onayla() ve Reddet() ile değişiyor
+        public TalepDurumEnum TalepDurumu { get; private set; }
+
+        // ekranda gösterilecek Türkçe yazı
+        public string DurumMetni
         {
-            get => _talepDurumu;
-            set
+            get
             {
-                if (string.IsNullOrWhiteSpace(value))
-                    _talepDurumu = "Beklemede";
+                if (TalepDurumu == TalepDurumEnum.Onaylandi)
+                    return "Onaylandı";
+                else if (TalepDurumu == TalepDurumEnum.Reddedildi)
+                    return "Reddedildi";
                 else
-                    _talepDurumu = value.Trim();
+                    return "Beklemede";
             }
         }
 
@@ -64,7 +68,7 @@ namespace Proje.Kullanicilar
         //Default Constructor
         public AtikTalebiClass()
         {
-            TalepDurumu = "Beklemede";
+            TalepDurumu = TalepDurumEnum.Beklemede;
             TalepTarihi = DateTime.Now;
         }
 
@@ -80,21 +84,30 @@ namespace Proje.Kullanicilar
             this.KazanilicakPuan = kazanilicakPuan;
             this.EngellenenCo2 = engellenenCo2;
             this.KurtarilanSu = kurtarilanSu;
-            this.TalepDurumu = "Beklemede";
+            this.TalepDurumu = TalepDurumEnum.Beklemede;
             this.TalepTarihi = DateTime.Now;
         }
         public string CevreRaporuGetir()
         {
             return $"{AtikTipi} ({Miktar} {Birim}) -> CO₂: {EngellenenCo2:0.0} kg | Su: {KurtarilanSu:0.0} L";
         }
+        // sadece bekleyen talep onaylanıp reddedilebilir
         public void Onayla()
         {
-            TalepDurumu = "Onaylandı";
+            if (TalepDurumu != TalepDurumEnum.Beklemede)
+            {
+                throw new InvalidOperationException("Bu talep için daha önce işlem yapılmış!");
+            }
+            TalepDurumu = TalepDurumEnum.Onaylandi;
         }
 
         public void Reddet()
         {
-            TalepDurumu = "Reddedildi";
+            if (TalepDurumu != TalepDurumEnum.Beklemede)
+            {
+                throw new InvalidOperationException("Bu talep için daha önce işlem yapılmış!");
+            }
+            TalepDurumu = TalepDurumEnum.Reddedildi;
         }
     }   
 }

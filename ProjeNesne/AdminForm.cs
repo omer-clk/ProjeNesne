@@ -50,8 +50,12 @@ namespace ProjeNesne
 
             // sol menü: çıkış butonu üst şeritten menüye taşınıyor
             Tema.MenuIcinKaydir(this);
-            Panel menu = Tema.SolMenuOlustur(this, aktifGorevli.AdSoyad, aktifGorevli.GorevliTipi + "\n" + aktifGorevli.GorevYeri, btnCikis);
+            // RolGetir her kullanıcı tipinde farklı yazı döndürüyor (override)
+            Panel menu = Tema.SolMenuOlustur(this, aktifGorevli.AdSoyad, aktifGorevli.RolGetir() + " - " + aktifGorevli.GorevliTipi + "\n" + aktifGorevli.GorevYeri, btnCikis);
             Tema.MenuButonu(menu, new Button(), "Talepler", 170, true);
+            Button btnKullanicilar = new Button();
+            Tema.MenuButonu(menu, btnKullanicilar, "Kullanıcılar", 210, false);
+            btnKullanicilar.Click += btnKullanicilar_Click;
 
             Tema.KartYap(panelAltIslem);
             Tema.ButonStili(btnOnayla, Tema.Yesil);
@@ -80,23 +84,23 @@ namespace ProjeNesne
 
             foreach (AtikTalebiClass t in Form1.Talepler)
             {
-                if (t.TalepDurumu == "Beklemede")
+                if (t.TalepDurumu == TalepDurumEnum.Beklemede)
                 {
                     bekleyen++;
                 }
-                else if (t.TalepDurumu == "Onaylandı")
+                else if (t.TalepDurumu == TalepDurumEnum.Onaylandi)
                 {
                     toplamCo2 += t.EngellenenCo2;
                     toplamSu += t.KurtarilanSu;
                 }
 
-                if (cmbFiltre.Text != "Tümü" && t.TalepDurumu != cmbFiltre.Text)
+                if (cmbFiltre.Text != "Tümü" && t.DurumMetni != cmbFiltre.Text)
                 {
                     continue;
                 }
 
                 // durum sütununun rengini Tema.DurumEtiketiEkle çiziyor
-                dgvTalepler.Rows.Add(t.TalepId, t.OgrenciAdi, t.AtikTipi, t.Miktar + " " + t.Birim, t.TeslimNoktasi, t.KazanilicakPuan, t.TalepDurumu);
+                dgvTalepler.Rows.Add(t.TalepId, t.OgrenciAdi, t.AtikTipi, t.Miktar + " " + t.Birim, t.TeslimNoktasi, t.KazanilicakPuan, t.DurumMetni);
             }
 
             lblBekleyen.Text = bekleyen.ToString();
@@ -141,10 +145,10 @@ namespace ProjeNesne
             }
             else
             {
-                lblSecimBilgi.Text = "Seçili talep: #" + talep.TalepId + " - " + talep.OgrenciAdi + " (" + talep.TalepDurumu + ")";
+                lblSecimBilgi.Text = "Seçili talep: #" + talep.TalepId + " - " + talep.OgrenciAdi + " (" + talep.DurumMetni + ")";
                 // sadece bekleyen taleplerde onay/red yapılabilir
-                btnOnayla.Enabled = talep.TalepDurumu == "Beklemede";
-                btnReddet.Enabled = talep.TalepDurumu == "Beklemede";
+                btnOnayla.Enabled = talep.TalepDurumu == TalepDurumEnum.Beklemede;
+                btnReddet.Enabled = talep.TalepDurumu == TalepDurumEnum.Beklemede;
             }
 
             // basılamayan buton gri görünsün
@@ -160,22 +164,22 @@ namespace ProjeNesne
                 MessageBox.Show("Lütfen tablodan bir talep seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (talep.TalepDurumu != "Beklemede")
+            try
             {
-                MessageBox.Show("Bu talep için daha önce işlem yapılmış.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                talep.Onayla(); // talep beklemede değilse sınıf hata fırlatıyor
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-
-            talep.TalepDurumu = "Onaylandı";
 
             // talebin sahibi olan öğrenciye puan ve çevre katkısı ekleniyor
             foreach (KullaniciClass k in Form1.Kullanicilar)
             {
                 if (k is OgrenciClass ogrenci && ogrenci.KullaniciAdi == talep.OgrenciKullaniciAdi)
                 {
-                    ogrenci.MevcutPuan += talep.KazanilicakPuan;
-                    ogrenci.EngellenenCo2 += talep.EngellenenCo2;
-                    ogrenci.KurtarilanSu += talep.KurtarilanSu;
+                    ogrenci.KatkiEkle(talep.KazanilicakPuan, talep.EngellenenCo2, talep.KurtarilanSu);
                     break;
                 }
             }
@@ -191,18 +195,31 @@ namespace ProjeNesne
                 MessageBox.Show("Lütfen tablodan bir talep seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            if (talep.TalepDurumu != "Beklemede")
-            {
-                MessageBox.Show("Bu talep için daha önce işlem yapılmış.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
             DialogResult cevap = MessageBox.Show("Talep reddedilsin mi?", "Onay", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (cevap == DialogResult.Yes)
             {
-                talep.TalepDurumu = "Reddedildi";
+                try
+                {
+                    talep.Reddet(); // talep beklemede değilse sınıf hata fırlatıyor
+                }
+                catch (InvalidOperationException ex)
+                {
+                    MessageBox.Show(ex.Message, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 TalepleriListele();
             }
+        }
+
+        private void btnKullanicilar_Click(object? sender, EventArgs e)
+        {
+            // liste KullaniciClass tipinde ama BilgiGoster her nesnede kendi sınıfının yazısını döndürüyor (override)
+            string liste = "";
+            foreach (KullaniciClass k in Form1.Kullanicilar)
+            {
+                liste += "[" + k.RolGetir() + "] " + k.BilgiGoster() + "\n\n";
+            }
+            MessageBox.Show(liste, "Kayıtlı Kullanıcılar", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void btnCikis_Click(object sender, EventArgs e)

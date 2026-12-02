@@ -3,7 +3,7 @@
   <Class Name="Proje.Kullanicilar.AtikTalebiClass">
     <Position X="1" Y="0.75" Width="2.5" />
     <TypeIdentifier>
-      <HashCode>KBAAAgCAAIAAIAEhAIAAAAAgBBAADAAgABAAAIAQAAA=</HashCode>
+      <HashCode>IBAAAgCAAIAAIAEhAIAAAAAgBBAADAAgABAAAIAQAAg=</HashCode>
       <FileName>AtikTalebiClass.cs</FileName>
     </TypeIdentifier>
     <Lollipop Orientation="Right" Position="0.196" />
@@ -30,6 +30,62 @@
     </TypeIdentifier>
     <Lollipop Position="0.617" />
   </Class>
+  <Class Name="Proje.Kullanicilar.PlastikAtik" Collapsed="true">
+    <Position X="16" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAJAAAAAEAAAAAAAAAAAAAAAAAAAAIAAABAAAAAAAAA=</HashCode>
+      <FileName>AtikTurleri.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Proje.Kullanicilar.KagitAtik" Collapsed="true">
+    <Position X="16" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAJAAAAAEAAAAAAAAAAAAAAAAAAAAIAAABAAAAAAAAA=</HashCode>
+      <FileName>AtikTurleri.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Proje.Kullanicilar.CamAtik" Collapsed="true">
+    <Position X="12.5" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAJAAgAAEAAAAAAAAAAAAAAAAAAAAIAAABAAAAAAAAA=</HashCode>
+      <FileName>AtikTurleri.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Proje.Kullanicilar.MetalAtik" Collapsed="true">
+    <Position X="12.5" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAJAAAAAEAAAAAAAAAAAAAAAAAAAAIAAABAAAAAAAAA=</HashCode>
+      <FileName>AtikTurleri.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Proje.Kullanicilar.PilAtik" Collapsed="true">
+    <Position X="14.25" Y="5.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAJAAAAAEAAAAAAAEAAAAAAAAAAAAIAAABAAAAAAAAA=</HashCode>
+      <FileName>AtikTurleri.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Proje.Kullanicilar.ElektronikAtik" Collapsed="true">
+    <Position X="14.25" Y="4.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAJAAgAAEAAAAAAAAAAAAAAAAAAAAIAAABAAAAAAAAA=</HashCode>
+      <FileName>AtikTurleri.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Proje.Kullanicilar.AtikTuruClass" Collapsed="true">
+    <Position X="14.5" Y="2.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAJAAgAAEAAAAAAEEAAAAAAAAAAAAoAAgBAAAAAABAA=</HashCode>
+      <FileName>AtikTuruClass.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Proje.Kullanicilar.OdulClass">
+    <Position X="10.25" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAEAAACAQAEAAAAAAAAEAAAAIAAAAA=</HashCode>
+      <FileName>OdulClass.cs</FileName>
+    </TypeIdentifier>
+  </Class>
   <Interface Name="Proje.Kullanicilar.ICevreEtkisi">
     <Position X="4.75" Y="0.5" Width="1.5" />
     <TypeIdentifier>
@@ -37,5 +93,12 @@
       <FileName>ICevreEtkisi.cs</FileName>
     </TypeIdentifier>
   </Interface>
+  <Enum Name="Proje.Kullanicilar.TalepDurumEnum">
+    <Position X="7.75" Y="5.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAAAAAAAAAAAAAAAAAgAAAAABAAAAAAAAAAAAA=</HashCode>
+      <FileName>TalepDurumEnum.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
   <Font Name="Segoe UI" Size="9" />
 </ClassDiagram>

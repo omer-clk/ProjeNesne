@@ -148,5 +148,17 @@ namespace Proje.Kullanicilar
             if (co2 > 0) EngellenenCo2 += co2;
             if (su > 0) KurtarilanSu += su;
         }
+        public void PuanHarca(int puan)
+        {
+            if (puan <= 0)
+            {
+                throw new ArgumentException("Harcanacak puan 0'dan büyük olmalıdır!");
+            }
+            else if (puan > MevcutPuan)
+            {
+                throw new InvalidOperationException($"Yetersiz puan! Gerekli: {puan} P, Mevcut: {MevcutPuan} P");
+            }
+            MevcutPuan -= puan;
+        }
     }
 }

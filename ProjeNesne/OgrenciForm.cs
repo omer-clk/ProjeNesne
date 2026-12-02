@@ -13,13 +13,16 @@ namespace ProjeNesne
     {
         private OgrenciClass aktifOgrenci; // giriş yapan öğrenci
         private Label lblBosGecmis = new Label(); // tablo boşken görünen yazı, TasarimiDuzenle içinde ekleniyor
+        private Button btnOdulAl = new Button(); // bu ikisi sol menüde, TasarimiDuzenle içinde ekleniyor
+        private Button btnCevreRaporu = new Button();
 
         public OgrenciForm(OgrenciClass ogrenci)
         {
             InitializeComponent();
             aktifOgrenci = ogrenci;
 
-            cmbAtikTuru.Items.AddRange(new object[] { "Plastik", "Kağıt", "Cam", "Metal", "Pil", "Elektronik" });
+            // listeye atık türü nesneleri ekleniyor, ekranda ToString'den gelen Ad görünüyor
+            cmbAtikTuru.Items.AddRange(new object[] { new PlastikAtik(), new KagitAtik(), new CamAtik(), new MetalAtik(), new PilAtik(), new ElektronikAtik() });
             cmbNokta.Items.AddRange(new object[] { "Geri Dönüşüm Merkezi", "Merkezi Kütüphane", "Yemekhane Girişi", "Mühendislik Fakültesi" });
 
             txtMiktar.Enabled = false; // birim seçilmeden miktar girilemesin
@@ -58,9 +61,14 @@ namespace ProjeNesne
 
             // sol menü: çıkış ve ödül rehberi butonları üst şeritten menüye taşınıyor
             Tema.MenuIcinKaydir(this);
-            Panel menu = Tema.SolMenuOlustur(this, aktifOgrenci.AdSoyad, aktifOgrenci.Bolum + "\nNo: " + aktifOgrenci.OgrenciNo, btnCikis);
+            // RolGetir her kullanıcı tipinde farklı yazı döndürüyor (override)
+            Panel menu = Tema.SolMenuOlustur(this, aktifOgrenci.AdSoyad, aktifOgrenci.RolGetir() + " - No: " + aktifOgrenci.OgrenciNo + "\n" + aktifOgrenci.Bolum, btnCikis);
             Tema.MenuButonu(menu, new Button(), "Panelim", 170, true);
-            Tema.MenuButonu(menu, btnOdulRehberi, "Ödül Rehberi", 210, false);
+            Tema.MenuButonu(menu, btnOdulAl, "Ödül Al", 210, false);
+            Tema.MenuButonu(menu, btnCevreRaporu, "Çevre Raporum", 250, false);
+            Tema.MenuButonu(menu, btnOdulRehberi, "Ödül Rehberi", 290, false);
+            btnOdulAl.Click += btnOdulAl_Click;
+            btnCevreRaporu.Click += btnCevreRaporu_Click;
 
             // talep kartı
             Tema.KartYap(panelTalepKarti);
@@ -118,42 +126,22 @@ namespace ProjeNesne
                 lblBosGecmis.Visible = false;
 
                 // durum sütununun rengini Tema.DurumEtiketiEkle çiziyor
-                dgvGecmis.Rows.Add(t.TalepTarihi.ToString("dd.MM.yyyy HH:mm"), t.AtikTipi, t.Miktar + " " + t.Birim, t.KazanilicakPuan, t.TalepDurumu);
+                dgvGecmis.Rows.Add(t.TalepTarihi.ToString("dd.MM.yyyy HH:mm"), t.AtikTipi, t.Miktar + " " + t.Birim, t.KazanilicakPuan, t.DurumMetni);
             }
         }
 
-        // Atık türüne göre 1 kg ve 1 adet için puan, 1 kg için CO2 (kg) ve su (L) değerleri
-        // Değerler örnek olarak yazıldı, gerçek veriye göre değiştirilebilir
-        private void KatsayiGetir(string atikTuru, out int kgPuan, out int adetPuan, out double co2, out double su)
+        private string SeciliBirim()
         {
-            switch (atikTuru)
-            {
-                case "Plastik": kgPuan = 20; adetPuan = 2; co2 = 1.5; su = 20; break;
-                case "Kağıt": kgPuan = 10; adetPuan = 1; co2 = 0.9; su = 26; break;
-                case "Cam": kgPuan = 8; adetPuan = 3; co2 = 0.3; su = 2; break;
-                case "Metal": kgPuan = 25; adetPuan = 3; co2 = 4.0; su = 40; break;
-                case "Pil": kgPuan = 50; adetPuan = 5; co2 = 0.5; su = 10; break;
-                case "Elektronik": kgPuan = 40; adetPuan = 30; co2 = 2.0; su = 15; break;
-                default: kgPuan = 0; adetPuan = 0; co2 = 0; su = 0; break;
-            }
+            return rbKg.Checked ? "Kg" : "Adet";
         }
 
-        private int PuanHesapla(string atikTuru, double miktar)
-        {
-            KatsayiGetir(atikTuru, out int kgPuan, out int adetPuan, out double co2, out double su);
-            if (rbKg.Checked)
-            {
-                return (int)Math.Round(miktar * kgPuan);
-            }
-            return (int)Math.Round(miktar * adetPuan);
-        }
-
+        // puan hesabı atık türünün kendi sınıfında (AtikTurleri.cs)
         private void TahminiPuanGuncelle()
         {
             int puan = 0;
-            if (cmbAtikTuru.SelectedItem != null && double.TryParse(txtMiktar.Text, out double miktar) && miktar > 0)
+            if (cmbAtikTuru.SelectedItem is AtikTuruClass tur && double.TryParse(txtMiktar.Text, out double miktar) && miktar > 0)
             {
-                puan = PuanHesapla(cmbAtikTuru.Text, miktar);
+                puan = tur.PuanHesapla(miktar, SeciliBirim());
             }
             lblTahminiPuan.Text = "Tahmini Kazanım: " + puan + " P";
         }
@@ -180,7 +168,7 @@ namespace ProjeNesne
 
         private void btnTalepOlustur_Click(object sender, EventArgs e)
         {
-            if (cmbAtikTuru.SelectedItem == null)
+            if (cmbAtikTuru.SelectedItem is not AtikTuruClass tur)
             {
                 MessageBox.Show("Lütfen atık türü seçin.", "Eksik Bilgi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
@@ -202,18 +190,14 @@ namespace ProjeNesne
                 return;
             }
 
-            string atikTuru = cmbAtikTuru.Text;
-            string birim = rbKg.Checked ? "Kg" : "Adet";
-            int puan = PuanHesapla(atikTuru, miktar);
-
-            // CO2 ve su kg üzerinden hesaplanıyor, adet seçildiyse 1 adet yaklaşık 0.05 kg kabul edildi
-            KatsayiGetir(atikTuru, out int kgPuan, out int adetPuan, out double co2, out double su);
-            double kg = rbKg.Checked ? miktar : miktar * 0.05;
+            string birim = SeciliBirim();
 
             try
             {
-                // miktar 0 veya negatifse sınıf hata fırlatıyor
-                AtikTalebiClass talep = new AtikTalebiClass(Form1.Talepler.Count + 1, aktifOgrenci.KullaniciAdi, aktifOgrenci.AdSoyad, atikTuru, miktar, birim, cmbNokta.Text, puan, kg * co2, kg * su);
+                // puan, CO2 ve su atık türünün kendi sınıfında hesaplanıyor
+                // miktar 0 veya negatifse sınıf hata fırlatıyor, formda ayrıca kontrol edilmiyor
+                int puan = tur.PuanHesapla(miktar, birim);
+                AtikTalebiClass talep = new AtikTalebiClass(Form1.Talepler.Count + 1, aktifOgrenci.KullaniciAdi, aktifOgrenci.AdSoyad, tur.Ad, miktar, birim, cmbNokta.Text, puan, tur.Co2Hesapla(miktar, birim), tur.SuHesapla(miktar, birim));
                 Form1.Talepler.Add(talep);
             }
             catch (ArgumentException ex)
@@ -230,6 +214,44 @@ namespace ProjeNesne
             GecmisiDoldur();
         }
 
+        private void btnOdulAl_Click(object? sender, EventArgs e)
+        {
+            OdulForm odulForm = new OdulForm(aktifOgrenci);
+            odulForm.ShowDialog();
+            BilgileriGuncelle(); // puan harcandıysa kart güncellensin
+        }
+
+        private void btnCevreRaporu_Click(object? sender, EventArgs e)
+        {
+            // öğrenci de talep de ICevreEtkisi'ni uyguladığı için aynı listeye konabiliyor
+            List<ICevreEtkisi> kayitlar = new List<ICevreEtkisi>();
+            kayitlar.Add(aktifOgrenci);
+            foreach (AtikTalebiClass t in Form1.Talepler)
+            {
+                if (t.OgrenciKullaniciAdi == aktifOgrenci.KullaniciAdi && t.TalepDurumu == TalepDurumEnum.Onaylandi)
+                {
+                    kayitlar.Add(t);
+                }
+            }
+
+            // aynı metot, nesnenin tipine göre farklı yazı döndürüyor
+            string rapor = "";
+            for (int i = 0; i < kayitlar.Count; i++)
+            {
+                rapor += kayitlar[i].CevreRaporuGetir() + "\n";
+                if (i == 0)
+                {
+                    rapor += "\nOnaylanan teslimatlar:\n";
+                }
+            }
+            if (kayitlar.Count == 1)
+            {
+                rapor += "Henüz onaylanmış teslimatınız yok.";
+            }
+
+            MessageBox.Show(rapor, "Çevre Raporu", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
         private void btnCikis_Click(object sender, EventArgs e)
         {
             this.Close(); // kapanınca Form1 tekrar görünüyor
@@ -240,7 +262,7 @@ namespace ProjeNesne
             string mesaj = "🌱 Kampüs Sıfır Atık - Puan & Ödül Rehberi\n\n" +
                    "• 10 Puan = 1 TL değerindedir.\n" +
                    "• Biriken puanlarınızla TEMA fidan bağışı, yemekhane indirimi veya kütüphane kahve kuponu alabilirsiniz.\n\n" +
-                   "ℹ️ Not: Bakiyeniz 200 TL (2000 Puan) barajını aştığında Öğrenci İşleri birimine başvurarak talebinizi iletebilirsiniz.";
+                   "ℹ️ Not: Puanınızı sol menüdeki \"Ödül Al\" bölümünden kullanabilirsiniz.";
 
             MessageBox.Show(mesaj, "Ödül & Bağış Bilgilendirmesi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }

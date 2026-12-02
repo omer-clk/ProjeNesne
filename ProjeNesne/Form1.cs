@@ -66,32 +66,10 @@ namespace ProjeNesne
                 }
             }
 
-            // sınıfta kontrolü olmayan alanlar burada kontrol ediliyor
-            string ogrNo = txtKayitOgrNo.Text.Trim();
-            if (ogrNo == "" || !ogrNo.All(char.IsDigit))
-            {
-                MessageBox.Show("Öğrenci numarası boş olamaz ve sadece rakamlardan oluşmalıdır.", "Kayıt Hatası", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtKayitOgrNo.Focus();
-                return;
-            }
-            if (txtKayitBolum.Text.Trim() == "")
-            {
-                MessageBox.Show("Bölüm boş olamaz.", "Kayıt Hatası", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtKayitBolum.Focus();
-                return;
-            }
-            string tel = txtKayitTel.Text.Replace(" ", "").Replace("-", "");
-            if (tel.Length < 10 || !tel.All(char.IsDigit))
-            {
-                MessageBox.Show("Telefon numarası en az 10 haneli olmalı ve sadece rakam içermelidir.", "Kayıt Hatası", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtKayitTel.Focus();
-                return;
-            }
-
             try
             {
-                // kullanıcı adı, şifre ve ad soyad kuralları sınıfın içinde, hata varsa catch'e düşer
-                OgrenciClass yeni = new OgrenciClass(txtKayitKullanici.Text, txtKayitSifre.Text, txtKayitAdSoyad.Text, ogrNo, txtKayitBolum.Text.Trim(), tel);
+                // bütün alan kuralları sınıfların içinde, hatalı alan varsa catch'e düşer
+                OgrenciClass yeni = new OgrenciClass(txtKayitKullanici.Text, txtKayitSifre.Text, txtKayitAdSoyad.Text, txtKayitOgrNo.Text, txtKayitBolum.Text, txtKayitTel.Text);
                 Kullanicilar.Add(yeni);
 
                 MessageBox.Show("Kayıt başarılı. Giriş yapabilirsiniz.", "Kayıt", MessageBoxButtons.OK, MessageBoxIcon.Information);

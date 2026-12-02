@@ -5,7 +5,7 @@ Proje.Kullanicilar klasorundeki siniflara (KullaniciClass, OgrenciClass,
 GorevliClass, AtikTalebiClass) dokunulmadi. Sadece form dosyalari degisti.
 
 
-ONCE BUNU YAPMAN LAZIM (proje su an derlenmiyor)
+RolGetir HATASI (cozuldu, siniflara eklendi)
 ------------------------------------------------
 KullaniciClass icinde "public abstract string RolGetir();" var ama
 OgrenciClass ve GorevliClass bunu yazmadigi icin CS0534 hatasi veriyor.
@@ -180,6 +180,68 @@ OgrenciForm.cs ve AdminForm.cs
 Bunlari projenin kopyasinda calistirip ekran goruntusu alarak kontrol
 ettim. Butonlarin uzerine gelince koyulasmasini ve giris/kayit islemini
 elle denemedim.
+
+
+4. TUR: KONTROLLER SINIFLARA TASINDI
+------------------------------------
+Ogrenci no, bolum ve telefon kontrolleri artik OgrenciClass icinde
+oldugu icin formdaki tekrarlari silindi.
+
+Form1.cs / btnKayitOl_Click
+   - Ogrenci no, bolum ve telefon if bloklari silindi. Kutulardaki
+     yazilar oldugu gibi constructor'a gidiyor, hatayi sinif firlatip
+     catch gosteriyor.
+   - Formdaki eski kurallar sinifla celisiyordu (form ogrenci noda harfe
+     ve 10 haneden kisa telefona izin vermiyordu). Artik tek kural var.
+   - Kullanici adi daha once alinmis mi kontrolu formda kaldi, cunku
+     bunun icin butun kullanici listesi lazim, tek nesne bunu bilemez.
+
+AdminForm.cs
+   - talep.TalepDurumu = "Onaylandi"  ->  talep.Onayla()
+   - talep.TalepDurumu = "Reddedildi" ->  talep.Reddet()
+   - uc ayri += satiri               ->  ogrenci.KatkiEkle(...)
+
+OgrenciForm.cs
+   - Degisiklik yok. Miktar icin sadece "sayi mi" kontrolu var, sifirdan
+     buyuk olma kurali zaten sinifta.
+
+
+5. TUR: YENI SINIFLAR VE OZELLIKLER
+-----------------------------------
+Senin yazdigin metot ve kontroller silinmedi, uzerine eklendi.
+
+Yeni dosyalar (Proje.Kullanicilar)
+   - AtikTuruClass.cs : soyut sinif. Ad, KgPuan, AdetPuan, Co2Katsayisi,
+     SuKatsayisi abstract; AdetAgirligi ve PuanHesapla virtual.
+     Co2Hesapla, SuHesapla, KgCinsinden ortak metotlar.
+   - AtikTurleri.cs   : PlastikAtik, KagitAtik, CamAtik, MetalAtik,
+     PilAtik, ElektronikAtik. Pil PuanHesapla'yi override edip %50 fazla
+     puan veriyor, Cam ve Elektronik AdetAgirligi'ni override ediyor.
+     OgrenciForm'daki uzun switch (KatsayiGetir) bunlarin yerine silindi.
+   - TalepDurumEnum.cs : Beklemede, Onaylandi, Reddedildi
+   - OdulClass.cs     : OdulAdi, GerekliPuan (kontrollu), Aciklama
+
+Degisen siniflar
+   - AtikTalebiClass: TalepDurumu artik string degil TalepDurumEnum ve
+     "private set". Sadece Onayla()/Reddet() ile degisiyor. Bu iki metot
+     talep beklemede degilse InvalidOperationException firlatiyor.
+     Ekranda gosterilen Turkce yazi icin DurumMetni eklendi.
+   - OgrenciClass: PuanHarca(int puan) eklendi. Puan yetmezse hata.
+
+Formlar
+   - OgrenciForm: atik turu listesi nesnelerden olusuyor, puan/CO2/su
+     secilen nesnenin metotlariyla hesaplaniyor. Menude yeni "Odul Al" ve
+     "Cevre Raporum" butonlari var. Cevre raporu ICevreEtkisi listesi ile
+     ogrenciyi ve onayli talepleri ayni CevreRaporuGetir() ile yaziyor.
+   - OdulForm.cs (yeni, tasarim ekrani yok): odul listesi, PuanHarca,
+     kupon kodu.
+   - AdminForm: onay/red kontrolu formdan silindi, sinifin hatasi
+     catch ile gosteriliyor. Menude "Kullanicilar" butonu: butun
+     kullanicilari RolGetir() ve BilgiGoster() ile listeliyor (override).
+   - Iki panelde menudeki alt yazida RolGetir() kullaniliyor.
+
+NOT: TalepDurumu "private set" oldugu icin ileride JSON ile okurken
+[JsonInclude] gerekecek.
 
 
 DENEMEK ICIN
