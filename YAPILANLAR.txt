@@ -1,0 +1,215 @@
+PROJENESNE - YAPILAN DEGISIKLIKLER
+==================================
+
+Proje.Kullanicilar klasorundeki siniflara (KullaniciClass, OgrenciClass,
+GorevliClass, AtikTalebiClass) dokunulmadi. Sadece form dosyalari degisti.
+
+
+ONCE BUNU YAPMAN LAZIM (proje su an derlenmiyor)
+------------------------------------------------
+KullaniciClass icinde "public abstract string RolGetir();" var ama
+OgrenciClass ve GorevliClass bunu yazmadigi icin CS0534 hatasi veriyor.
+Iki sinifa da birer metot eklemen gerekiyor:
+
+  OgrenciClass.cs icine:
+      public override string RolGetir()
+      {
+          return "Ogrenci";
+      }
+
+  GorevliClass.cs icine:
+      public override string RolGetir()
+      {
+          return "Gorevli";
+      }
+
+Bunu ekleyince proje derleniyor. (Projenin bir kopyasinda bu iki metodu
+ekleyip derledim, 0 hata cikti. O kopyada formlari acip goruntulerini
+aldim, onayla butonu ve filtre calisti. Giris/kayit ekranindan elle
+yazarak deneme yapmadim, asagidaki test adimlarini bir kere uygula.)
+
+
+GIRIS BILGILERI
+---------------
+Sifre kurali en az 8 karakter oldugu icin ornek kullanicilarin sifreleri
+degisti. Eski "1234" ve "5678" ile program acilirken hata veriyordu.
+
+  Ogrenci : ogrenci1 / 12345678
+  Gorevli : gorevli1 / 56781234
+
+
+DOSYA DOSYA NE DEGISTI
+----------------------
+
+1) ProjeNesne/Form1.cs
+   - Ornek kullanici sifreleri 8 karakter yapildi.
+   - "Talepler" adinda static liste eklendi. Kullanicilar listesi ile ayni
+     mantik, ogrenci ve gorevli paneli ayni listeyi kullaniyor.
+   - btnKayitOl_Click tamamlandi. Senin yazdigin kullanici adi kontrolu
+     duruyor, altina sunlar eklendi:
+       * ogrenci no, bolum ve telefon kontrolu (siniflarda kontrol olmadigi
+         icin formda yapildi)
+       * OgrenciClass olusturup listeye ekleme
+       * try-catch: sinifin firlattigi ArgumentException mesaji
+         MessageBox ile gosteriliyor
+       * kayittan sonra alanlar temizlenip giris sekmesine geciliyor
+   - btnGirisYap_Click eklendi. Kullaniciyi listede bulup SifreDogrula ile
+     kontrol ediyor. "is" ile tipine bakip OgrenciForm ya da AdminForm
+     aciyor.
+   - Form1 ana form oldugu icin kapatilmiyor, Hide ile gizleniyor. Panel
+     kapaninca Panel_FormClosed calisip Form1'i tekrar gosteriyor.
+   - Hicbir yere bagli olmayan bos metotlar silindi (Form1_Load,
+     label1_Click, groupBox2_Enter, txtSifre_Click, button2_Click).
+
+2) ProjeNesne/Form1.Designer.cs
+   - Tek satir eklendi: btnGirisYap.Click += btnGirisYap_Click;
+
+3) ProjeNesne/OgrenciForm.cs
+   - Constructor artik giris yapan ogrenciyi parametre olarak aliyor.
+   - Atik turu ve teslim noktasi listeleri constructor'da dolduruluyor.
+   - BilgileriGuncelle : ustteki isim, puan, CO2, su yazilari
+   - GecmisiDoldur     : ogrencinin taleplerini tabloya yaziyor, durum
+                         sutunu renkli (turuncu/yesil/kirmizi)
+   - KatsayiGetir      : atik turune gore puan, CO2 ve su degerleri
+   - PuanHesapla, TahminiPuanGuncelle : miktar yazildikca alttaki
+                         "Tahmini Kazanim" yazisi degisiyor
+   - btnTalepOlustur_Click : kontrolleri yapip AtikTalebiClass olusturuyor
+   - btnCikis_Click    : formu kapatiyor
+   - rbBirim_CheckedChanged ve btnOdulRehberi_Click senin yazdigin gibi
+     duruyor.
+   - Bos ve bagli olmayan metotlar silindi.
+
+   NOT: KatsayiGetir icindeki puan/CO2/su sayilari ornek olsun diye
+   yazildi, gercek veri degil. Adet secilince 1 adet = 0.05 kg kabul
+   ediliyor. Bunlari istedigin gibi degistir.
+
+4) ProjeNesne/OgrenciForm.Designer.cs
+   - 4 olay baglandi: btnCikis.Click, rbAdet.CheckedChanged,
+     rbKg.CheckedChanged, btnTalepOlustur.Click
+
+5) ProjeNesne/AdminForm.cs
+   - Constructor giris yapan gorevliyi parametre olarak aliyor.
+   - TalepleriListele : filtreye gore tabloyu dolduruyor, ustteki
+                        bekleyen sayisi ve toplam CO2/su yazilarini
+                        guncelliyor
+   - SeciliTalepGetir : tabloda secili satirin talebini listeden buluyor
+   - btnOnayla_Click  : durumu "Onaylandı" yapiyor, ogrencinin puanina,
+                        CO2 ve su degerine ekliyor
+   - btnReddet_Click  : onay sorup durumu "Reddedildi" yapiyor
+   - cmbFiltre_SelectedIndexChanged, dgvTalepler_SelectionChanged,
+     btnCikis_Click
+
+6) ProjeNesne/AdminForm.Designer.cs
+   - 5 olay baglandi: btnCikis, cmbFiltre, dgvTalepler, btnOnayla,
+     btnReddet
+
+
+TASARIM GUNCELLEMESI (2. tur)
+-----------------------------
+Designer dosyalarina dokunulmadi. Visual Studio'da tasarim ekrani acikken
+Designer dosyasini disaridan degistirmek sorun cikarabildigi icin yeni
+parcalar kodla eklendi. Her formda TasarimiDuzenle() adinda bir metot var,
+constructor icinden cagriliyor. Bu yuzden yeni eklenenler tasarim
+ekraninda gorunmez, program calisinca gorunur. Istersen sonradan ayni
+kontrolleri tasarim ekranindan ekleyip bu metottan silebilirsin.
+
+7) ProjeNesne/Tema.cs (yeni dosya)
+   - Renkler tek yerde: Tema.Yesil, Tema.Mavi, Tema.Kirmizi ...
+   - TabloStili     : tablo basligi, satir yuksekligi, tek-cift satir rengi
+   - KartOlustur    : ustteki ozet kartini olusturuyor
+   - OdakRengiEkle  : yazi kutusuna tiklaninca acik yesil oluyor
+
+8) Form1.cs
+   - Kartin ustune yesil serit
+   - "Sifreyi goster" kutusu
+   - Giris butonunun altina bilgi yazisi
+   - Kayit ekraninda sifrenin altinda guc yazisi (kirmizi/turuncu/yesil)
+   - Enter tusu: giris sekmesinde Giris Yap, kayit sekmesinde Hesap Olustur
+
+9) OgrenciForm.cs
+   - Puan, CO2 ve su ust seritten cikip uc ozet kartina tasindi
+   - Ismin altina bolum ve ogrenci no
+   - Form 80 piksel uzatildi (520 -> 600)
+   - Tablo bosken ortasinda "Henuz teslimatiniz yok" yazisi
+   - Talep kartinda butonun altina bilgi notu
+
+10) AdminForm.cs
+   - Bekleyen, toplam CO2 ve toplam su uc ozet kartina tasindi
+   - Ust seritte gorevlinin adi, tipi ve gorev yeri
+   - Onayla/Reddet butonlari sadece "Beklemede" olan talep secilince
+     aktif, digerlerinde gri
+
+
+TASARIM GUNCELLEMESI (3. tur)
+-----------------------------
+2. turda yazilanlarin bir kismi degisti (kartin ustundeki yesil serit
+kalkti, ust seritteki butonlar menuye tasindi). Guncel hali bu:
+
+Tema.cs
+   - Renkler sadelesti: ana renk yesil, vurgu turuncu, kirmizi sadece
+     red icin. Mavi ve turkuaz kaldirildi.
+   - Yazi tipleri tek yerde: Baslik (14), AltBaslik (10.5), Metin (9),
+     Kucuk (8). 7.2 ve 7.5 puntoluk yazilar 8 yapildi.
+   - Yuvarlat      : kontrolun koselerini yuvarlatiyor (Region ile)
+   - KartYap       : beyaz panele yuvarlak kose + ince gri kenarlik
+   - ButonStili    : dolu renkli buton, uzerine gelince koyulasiyor
+   - DurumEtiketiEkle : tablodaki durum sutununu renkli etiket olarak
+     ciziyor (CellPainting olayi). Formlardaki "duruma gore renk"
+     if-else bloklari bu yuzden silindi.
+   - SolMenuOlustur, MenuButonu, MenuIcinKaydir : soldaki koyu yesil menu
+
+Form1.cs
+   - Form 800x600 oldu. Solda yesil tanitim alani (slogan + 3 adim),
+     sagda giris karti. SolYaziEkle ve AdimEkle metotlari bunun icin.
+   - Kart basligi sekmeye gore degisiyor: "Hesabiniza giris yapin" /
+     "Yeni hesap olusturun"
+   - Kutularin icine gri ornek yazilar (PlaceholderText)
+   - "No'yu Kullan" butonundaki emoji kaldirildi
+
+OgrenciForm.cs ve AdminForm.cs
+   - Sol menu eklendi: sistemin adi, kullanicinin bas harfi, adi,
+     bolumu/gorev yeri, altta Cikis Yap. Ogrencide Odul Rehberi butonu
+     da menuye tasindi. Form genisligi 830 -> 1040.
+   - Ust seritte artik sadece baslik ve bir satir aciklama var.
+   - Kartlar ve alt panel yuvarlak koseli.
+   - AdminForm'da SeciliTalepGetir duzeltildi: CurrentRow yerine
+     SelectedRows kullaniyor. Onceki halinde satir degistirince alttaki
+     yazi ve butonlar bir onceki satira gore kaliyordu.
+   - AdminForm'da sutun genislikleri ayarlandi (FillWeight).
+
+Bunlari projenin kopyasinda calistirip ekran goruntusu alarak kontrol
+ettim. Butonlarin uzerine gelince koyulasmasini ve giris/kayit islemini
+elle denemedim.
+
+
+DENEMEK ICIN
+------------
+1. ogrenci1 / 12345678 ile gir.
+2. Atik turu sec, Kg sec, miktar yaz, teslim noktasi sec, Talep Olustur.
+   Tabloda "Beklemede" olarak gorunmeli.
+3. Cikis Yap. gorevli1 / 56781234 ile gir.
+4. Talebi sec, Talebi Onayla'ya bas.
+5. Cikis yapip tekrar ogrenci1 ile gir. Puan, CO2 ve su artmis olmali.
+6. Kayit Ol sekmesinden yeni ogrenci olustur, 8 karakterden kisa sifre
+   yazinca sinifin hata mesaji cikmali.
+
+
+BILINEN EKSIKLER / SIRADAKILER
+------------------------------
+- Veriler sadece program acikken duruyor, kapatinca siliniyor.
+  Siradaki adim JSON dosyasina kaydetmek olabilir.
+- Puan ve CO2 hesabi su an OgrenciForm icinde. Aslinda sinifin isi,
+  istersen AtikTalebiClass icine ya da ayri bir sinifa tasiyabilirsin.
+- Talep durumu string ("Beklemede", "Onaylandı", "Reddedildi").
+  Enum yapmak daha saglam olur ama sinif degisikligi gerektiriyor.
+- MevcutPuan disaridan += ile degistiriliyor. Ogrenci sinifina
+  PuanEkle(int puan) gibi bir metot yazarsan kapsulleme daha iyi olur.
+- Gorevli su an butun teslim noktalarinin taleplerini goruyor.
+- Odul kullanma (puan harcama) henuz yok.
+- Menude tek sayfa var (Panelim / Talepler). Gecmis, oduller, siralama
+  gibi ayri sayfalar yok.
+- Yazi kutularinin kenarligi Windows'un standart siyah cizgisi, WinForms
+  bunu kolay degistirtmiyor.
+- Golge yok, yerine ince gri kenarlik kullanildi.
+- Pencere buyutulemiyor (FixedDialog).
+- Grafik, liderlik tablosu, koyu tema yapilmadi.

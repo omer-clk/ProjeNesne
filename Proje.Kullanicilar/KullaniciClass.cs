@@ -1,8 +1,24 @@
 ﻿namespace Proje.Kullanicilar
 {
-    public class KullaniciClass
+    public abstract class KullaniciClass
     {
-        public string KullaniciAdi { get; set; }
+        private string _kullaniciAdi;
+        public string KullaniciAdi
+        {
+            get { return _kullaniciAdi;}
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Kullanıcı adı boş olamaz!");
+                }
+                else if (value.Trim().Contains(" "))
+                {
+                    throw new ArgumentException("Kullanıcı adı boşluk içeremez!");
+                }
+                _kullaniciAdi = value.Trim();
+            }
+        }
         private string _sifre;
         public string Sifre
         {
@@ -12,14 +28,30 @@
             }
             set
             {
-                if (string.IsNullOrWhiteSpace(value) || value.Length < 4)
+                if (string.IsNullOrWhiteSpace(value) || value.Length < 8)
                 {
-                    throw new ArgumentException("Şifre en az 4 karakter olmalıdır!");
+                    throw new ArgumentException("Şifre en az 8 karakter olmalıdır!");
                 }
                 _sifre = value;
             }
         }
-        public string AdSoyad { get; set; }
+        private string _adSoyad;
+        public string AdSoyad
+        {
+            get { return _adSoyad; }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Ad soyad boş olamaz!");
+                }
+                else if (value.Any(char.IsDigit))
+                {
+                    throw new ArgumentException("Ad soyad sayısal değer içeremez!");
+                }
+                _adSoyad = value.Trim();
+            }
+        }
         public KullaniciClass()
         {
         }
@@ -29,6 +61,14 @@
             Sifre = sifre;
             AdSoyad = adSoyad;
         }
-
+        public bool SifreDogrula(string girilenSifre)
+        {
+            return _sifre == girilenSifre;
+        }
+        public abstract string RolGetir();
+        public virtual string BilgiGoster()
+        {
+            return $"{AdSoyad} (@{KullaniciAdi})";
+        }
     }
 }

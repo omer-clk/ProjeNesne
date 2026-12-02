@@ -27,10 +27,10 @@ namespace ProjeNesne
             btnTabKayit = new Button();
             pnlGiris = new Panel();
             lblGirisKullanici = new Label();
-            txtGirisKullanici = new TextBox();
             lblGirisSifre = new Label();
             txtGirisSifre = new TextBox();
             btnGirisYap = new Button();
+            txtGirisKullanici = new TextBox();
             pnlKayit = new Panel();
             lblKayitOgrNo = new Label();
             txtKayitOgrNo = new TextBox();
@@ -58,8 +58,8 @@ namespace ProjeNesne
             panelCard.Controls.Add(lblTitle);
             panelCard.Controls.Add(btnTabGiris);
             panelCard.Controls.Add(btnTabKayit);
-            panelCard.Controls.Add(pnlGiris);
             panelCard.Controls.Add(pnlKayit);
+            panelCard.Controls.Add(pnlGiris);
             panelCard.Location = new Point(40, 25);
             panelCard.Name = "panelCard";
             panelCard.Size = new Size(380, 560);
@@ -109,10 +109,10 @@ namespace ProjeNesne
             // pnlGiris
             // 
             pnlGiris.Controls.Add(lblGirisKullanici);
-            pnlGiris.Controls.Add(txtGirisKullanici);
             pnlGiris.Controls.Add(lblGirisSifre);
             pnlGiris.Controls.Add(txtGirisSifre);
             pnlGiris.Controls.Add(btnGirisYap);
+            pnlGiris.Controls.Add(txtGirisKullanici);
             pnlGiris.Location = new Point(20, 100);
             pnlGiris.Name = "pnlGiris";
             pnlGiris.Size = new Size(340, 440);
@@ -128,15 +128,6 @@ namespace ProjeNesne
             lblGirisKullanici.Size = new Size(74, 15);
             lblGirisKullanici.TabIndex = 0;
             lblGirisKullanici.Text = "Kullanıcı Adı";
-            // 
-            // txtGirisKullanici
-            // 
-            txtGirisKullanici.BorderStyle = BorderStyle.FixedSingle;
-            txtGirisKullanici.Font = new Font("Segoe UI", 10.5F);
-            txtGirisKullanici.Location = new Point(15, 50);
-            txtGirisKullanici.Name = "txtGirisKullanici";
-            txtGirisKullanici.Size = new Size(310, 26);
-            txtGirisKullanici.TabIndex = 1;
             // 
             // lblGirisSifre
             // 
@@ -172,6 +163,16 @@ namespace ProjeNesne
             btnGirisYap.TabIndex = 4;
             btnGirisYap.Text = "Giriş Yap";
             btnGirisYap.UseVisualStyleBackColor = false;
+            btnGirisYap.Click += btnGirisYap_Click;
+            // 
+            // txtGirisKullanici
+            // 
+            txtGirisKullanici.BorderStyle = BorderStyle.FixedSingle;
+            txtGirisKullanici.Font = new Font("Segoe UI", 10.5F);
+            txtGirisKullanici.Location = new Point(15, 50);
+            txtGirisKullanici.Name = "txtGirisKullanici";
+            txtGirisKullanici.Size = new Size(310, 26);
+            txtGirisKullanici.TabIndex = 1;
             // 
             // pnlKayit
             // 
@@ -358,6 +359,7 @@ namespace ProjeNesne
             btnKayitOl.TabIndex = 14;
             btnKayitOl.Text = "Hesap Oluştur";
             btnKayitOl.UseVisualStyleBackColor = false;
+            btnKayitOl.Click += btnKayitOl_Click;
             // 
             // Form1
             // 

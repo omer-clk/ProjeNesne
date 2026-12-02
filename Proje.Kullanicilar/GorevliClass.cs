@@ -25,6 +25,10 @@ namespace Proje.Kullanicilar
                     _gorevliTipi = value.Trim();
             }
         }
+        public override string RolGetir()
+        {
+            return "Görevli";
+        }
         public GorevliClass()
         {
         }

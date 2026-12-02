@@ -141,6 +141,7 @@ namespace ProjeNesne
             this.btnCikis.TabIndex = 5;
             this.btnCikis.Text = "Çıkış Yap";
             this.btnCikis.UseVisualStyleBackColor = false;
+            this.btnCikis.Click += new System.EventHandler(this.btnCikis_Click);
 
             // 
             // lblTabloBaslik
@@ -177,6 +178,7 @@ namespace ProjeNesne
             this.cmbFiltre.Name = "cmbFiltre";
             this.cmbFiltre.Size = new System.Drawing.Size(175, 23);
             this.cmbFiltre.TabIndex = 3;
+            this.cmbFiltre.SelectedIndexChanged += new System.EventHandler(this.cmbFiltre_SelectedIndexChanged);
 
             // 
             // dgvTalepler
@@ -205,6 +207,7 @@ namespace ProjeNesne
             this.dgvTalepler.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvTalepler.Size = new System.Drawing.Size(790, 310);
             this.dgvTalepler.TabIndex = 4;
+            this.dgvTalepler.SelectionChanged += new System.EventHandler(this.dgvTalepler_SelectionChanged);
 
             // 
             // colTalepNo
@@ -293,6 +296,7 @@ namespace ProjeNesne
             this.btnOnayla.TabIndex = 1;
             this.btnOnayla.Text = "✓ Talebi Onayla";
             this.btnOnayla.UseVisualStyleBackColor = false;
+            this.btnOnayla.Click += new System.EventHandler(this.btnOnayla_Click);
 
             // 
             // btnReddet
@@ -308,6 +312,7 @@ namespace ProjeNesne
             this.btnReddet.TabIndex = 2;
             this.btnReddet.Text = "✕ Reddet";
             this.btnReddet.UseVisualStyleBackColor = false;
+            this.btnReddet.Click += new System.EventHandler(this.btnReddet_Click);
 
             // 
             // AdminForm

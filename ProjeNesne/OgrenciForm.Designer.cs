@@ -141,6 +141,7 @@ namespace ProjeNesne
             btnCikis.TabIndex = 5;
             btnCikis.Text = "Çıkış Yap";
             btnCikis.UseVisualStyleBackColor = false;
+            btnCikis.Click += btnCikis_Click;
             // 
             // panelTalepKarti
             // 
@@ -216,6 +217,7 @@ namespace ProjeNesne
             rbAdet.TabStop = true;
             rbAdet.Text = "Adet";
             rbAdet.UseVisualStyleBackColor = true;
+            rbAdet.CheckedChanged += rbBirim_CheckedChanged;
             // 
             // rbKg
             // 
@@ -228,6 +230,7 @@ namespace ProjeNesne
             rbKg.TabStop = true;
             rbKg.Text = "Kg";
             rbKg.UseVisualStyleBackColor = true;
+            rbKg.CheckedChanged += rbBirim_CheckedChanged;
             // 
             // txtMiktar
             // 
@@ -285,6 +288,7 @@ namespace ProjeNesne
             btnTalepOlustur.TabIndex = 10;
             btnTalepOlustur.Text = "+ Talep Oluştur";
             btnTalepOlustur.UseVisualStyleBackColor = false;
+            btnTalepOlustur.Click += btnTalepOlustur_Click;
             // 
             // lblGecmisBaslik
             // 

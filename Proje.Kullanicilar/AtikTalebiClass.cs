@@ -22,7 +22,7 @@ namespace Proje.Kullanicilar
             set
             {
                 if (value <= 0)
-                    throw new ArgumentException("Atık miktarı 0'dan büyük olmalıdır!");
+                    throw new ArgumentException("Atık miktarı 0'dan büyük olmalıdır!"); 
                 _miktar = value;
             }
         }

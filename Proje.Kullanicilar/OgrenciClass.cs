@@ -7,27 +7,78 @@ namespace Proje.Kullanicilar
     public class OgrenciClass : KullaniciClass
     {
         private string _ogrenciNo;
-        private string _telefonNo;
-        private int _mevcutPuan;
-
-
         public string OgrenciNo
         {
-            get => _ogrenciNo;
-            set => _ogrenciNo = value?.Trim();
+            get
+            {
+                return _ogrenciNo;
+            }
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    {
+                        throw new ArgumentException("Öğrenci Numarası Boş Bırakılamaz!");
+                    }
+                else if (!value.Trim().All(char.IsLetterOrDigit))
+                {
+                    throw new ArgumentException("Öğrenci Numarası Yalnızca Rakam ve Harflerden Oluşmalıdır");
+                }
+                else
+                {
+                    _ogrenciNo = value.Trim();
+                }
+            }
         }
-
+        private string _telefonNo;
         public string TelefonNo
         {
-            get => _telefonNo;
-            set => _telefonNo = value?.Replace(" ", "").Trim();
+            get {  return _telefonNo; }
+            set
+            {
+                if(string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Telefon Numarası Boş Bırakılamaz!");
+                }
+                string temiz = value.Replace(" ", "").Replace("-", "").Replace("(", "").Replace(")", "").Trim();
+
+                string rakamKismi = temiz.StartsWith("+") ? temiz.Substring(1) : temiz; 
+
+                if (!rakamKismi.All(char.IsDigit))
+                {
+                    throw new ArgumentException("Telefon numarası sadece rakamlardan (ve başta '+' işaretinden) oluşmalıdır!");
+                }
+                else if (rakamKismi.Length > 15 || rakamKismi.Length < 7)
+                {
+                    throw new ArgumentException("Telefon numarası 7 ile 15 hane arasında olmalıdır!"); //Uluslararası numaralar
+                }
+                else
+                {
+                    _telefonNo = temiz;
+                }
+
+            }
         }
 
-        public string Bolum { get; set; }
-
+        private string _bolum;
+        public string Bolum
+        {
+            get { return _bolum; }
+            set
+            {
+                if(string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Bölüm Bilgisi Boş bırakılamaz");
+                }
+                else 
+                {
+                    _bolum = value;
+                }
+            }
+        }
+        private int _mevcutPuan;
         public int MevcutPuan
         {
-            get => _mevcutPuan;
+            get {return _mevcutPuan; }
             set
             {
                 if (value < 0)
@@ -36,23 +87,56 @@ namespace Proje.Kullanicilar
                     _mevcutPuan = value;
             }
         }
+        private double _engellenenCo2;
+        public double EngellenenCo2
+        {
+            get { return _engellenenCo2; }
+            set
+            {
+                if (value < 0)
+                    _engellenenCo2 = 0;
+                else
+                   _engellenenCo2 = value;
+            }
+        }
+        private double _kurtarilanSu;
+        public double KurtarilanSu
+        {
+            get {return _kurtarilanSu; }
+            set
+            {
+                if (value < 0)
+                    _kurtarilanSu = 0;
+                else
+                    _kurtarilanSu = value;
+            }
+        }
 
-        public double EngellenenCo2 { get; set; }
-        public double KurtarilanSu { get; set; }
-
+        public override string RolGetir()
+        {
+            return "Öğrenci";
+        }
+        // NEDEN BOŞ CONSTRUCTOR YAZDIK?
+        // 1. Aşağıda parametreli constructor yazdığımız için C# varsayılan boş kurucuyu otomatik siler.
+        // 2. "OgrenciClass ogr = new OgrenciClass();" diyerek önce boş nesne oluşturup 
+        //    özelliklerini sonradan tek tek (ogr.AdSoyad = "..." gibi) doldurabilmek için bu şarttır.
+        // 3. İleride dosya/JSON/veritabanı okuması yaparken sistem önce bu boş yapıcıyı çağırır.
         public OgrenciClass()
         {
         }
-
         public OgrenciClass(string kullaniciAdi, string sifre, string adSoyad, string ogrenciNo, string bolum, string telefonNo)
             : base(kullaniciAdi, sifre, adSoyad)
         {
-            OgrenciNo = ogrenciNo;
-            Bolum = bolum;
-            TelefonNo = telefonNo;
-            MevcutPuan = 0;
-            EngellenenCo2 = 0.0;
-            KurtarilanSu = 0.0;
+            this.OgrenciNo = ogrenciNo;
+            this.Bolum = bolum;
+            this.TelefonNo = telefonNo;
+            this.MevcutPuan = 0;
+            this.EngellenenCo2 = 0.0;
+            this.KurtarilanSu = 0.0;
+        }
+        public override string BilgiGoster()
+        {
+            return $"{base.BilgiGoster()} | No: {OgrenciNo} | {Bolum} | Puan: {MevcutPuan}";
         }
     }
 }
