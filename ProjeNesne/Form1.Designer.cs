@@ -25,12 +25,6 @@ namespace ProjeNesne
             lblTitle = new Label();
             btnTabGiris = new Button();
             btnTabKayit = new Button();
-            pnlGiris = new Panel();
-            lblGirisKullanici = new Label();
-            lblGirisSifre = new Label();
-            txtGirisSifre = new TextBox();
-            btnGirisYap = new Button();
-            txtGirisKullanici = new TextBox();
             pnlKayit = new Panel();
             lblKayitOgrNo = new Label();
             txtKayitOgrNo = new TextBox();
@@ -47,9 +41,15 @@ namespace ProjeNesne
             lblKayitSifre = new Label();
             txtKayitSifre = new TextBox();
             btnKayitOl = new Button();
+            pnlGiris = new Panel();
+            lblGirisKullanici = new Label();
+            lblGirisSifre = new Label();
+            txtGirisSifre = new TextBox();
+            btnGirisYap = new Button();
+            txtGirisKullanici = new TextBox();
             panelCard.SuspendLayout();
-            pnlGiris.SuspendLayout();
             pnlKayit.SuspendLayout();
+            pnlGiris.SuspendLayout();
             SuspendLayout();
             // 
             // panelCard
@@ -106,78 +106,10 @@ namespace ProjeNesne
             btnTabKayit.UseVisualStyleBackColor = false;
             btnTabKayit.Click += btnTabKayit_Click;
             // 
-            // pnlGiris
-            // 
-            pnlGiris.Controls.Add(lblGirisKullanici);
-            pnlGiris.Controls.Add(lblGirisSifre);
-            pnlGiris.Controls.Add(txtGirisSifre);
-            pnlGiris.Controls.Add(btnGirisYap);
-            pnlGiris.Controls.Add(txtGirisKullanici);
-            pnlGiris.Location = new Point(20, 100);
-            pnlGiris.Name = "pnlGiris";
-            pnlGiris.Size = new Size(340, 440);
-            pnlGiris.TabIndex = 3;
-            // 
-            // lblGirisKullanici
-            // 
-            lblGirisKullanici.AutoSize = true;
-            lblGirisKullanici.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lblGirisKullanici.ForeColor = Color.DimGray;
-            lblGirisKullanici.Location = new Point(15, 30);
-            lblGirisKullanici.Name = "lblGirisKullanici";
-            lblGirisKullanici.Size = new Size(74, 15);
-            lblGirisKullanici.TabIndex = 0;
-            lblGirisKullanici.Text = "Kullanıcı Adı";
-            // 
-            // lblGirisSifre
-            // 
-            lblGirisSifre.AutoSize = true;
-            lblGirisSifre.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            lblGirisSifre.ForeColor = Color.DimGray;
-            lblGirisSifre.Location = new Point(15, 95);
-            lblGirisSifre.Name = "lblGirisSifre";
-            lblGirisSifre.Size = new Size(34, 15);
-            lblGirisSifre.TabIndex = 2;
-            lblGirisSifre.Text = "Şifre";
-            // 
-            // txtGirisSifre
-            // 
-            txtGirisSifre.BorderStyle = BorderStyle.FixedSingle;
-            txtGirisSifre.Font = new Font("Segoe UI", 10.5F);
-            txtGirisSifre.Location = new Point(15, 115);
-            txtGirisSifre.Name = "txtGirisSifre";
-            txtGirisSifre.PasswordChar = '●';
-            txtGirisSifre.Size = new Size(310, 26);
-            txtGirisSifre.TabIndex = 3;
-            // 
-            // btnGirisYap
-            // 
-            btnGirisYap.BackColor = Color.FromArgb(46, 125, 50);
-            btnGirisYap.FlatAppearance.BorderSize = 0;
-            btnGirisYap.FlatStyle = FlatStyle.Flat;
-            btnGirisYap.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
-            btnGirisYap.ForeColor = Color.White;
-            btnGirisYap.Location = new Point(15, 175);
-            btnGirisYap.Name = "btnGirisYap";
-            btnGirisYap.Size = new Size(310, 42);
-            btnGirisYap.TabIndex = 4;
-            btnGirisYap.Text = "Giriş Yap";
-            btnGirisYap.UseVisualStyleBackColor = false;
-            btnGirisYap.Click += btnGirisYap_Click;
-            // 
-            // txtGirisKullanici
-            // 
-            txtGirisKullanici.BorderStyle = BorderStyle.FixedSingle;
-            txtGirisKullanici.Font = new Font("Segoe UI", 10.5F);
-            txtGirisKullanici.Location = new Point(15, 50);
-            txtGirisKullanici.Name = "txtGirisKullanici";
-            txtGirisKullanici.Size = new Size(310, 26);
-            txtGirisKullanici.TabIndex = 1;
-            // 
             // pnlKayit
             // 
-            pnlKayit.Controls.Add(lblKayitOgrNo);
             pnlKayit.Controls.Add(txtKayitOgrNo);
+            pnlKayit.Controls.Add(lblKayitOgrNo);
             pnlKayit.Controls.Add(lblKayitKullanici);
             pnlKayit.Controls.Add(txtKayitKullanici);
             pnlKayit.Controls.Add(btnNoKopyala);
@@ -361,6 +293,74 @@ namespace ProjeNesne
             btnKayitOl.UseVisualStyleBackColor = false;
             btnKayitOl.Click += btnKayitOl_Click;
             // 
+            // pnlGiris
+            // 
+            pnlGiris.Controls.Add(lblGirisKullanici);
+            pnlGiris.Controls.Add(lblGirisSifre);
+            pnlGiris.Controls.Add(txtGirisSifre);
+            pnlGiris.Controls.Add(btnGirisYap);
+            pnlGiris.Controls.Add(txtGirisKullanici);
+            pnlGiris.Location = new Point(20, 100);
+            pnlGiris.Name = "pnlGiris";
+            pnlGiris.Size = new Size(340, 440);
+            pnlGiris.TabIndex = 3;
+            // 
+            // lblGirisKullanici
+            // 
+            lblGirisKullanici.AutoSize = true;
+            lblGirisKullanici.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblGirisKullanici.ForeColor = Color.DimGray;
+            lblGirisKullanici.Location = new Point(15, 30);
+            lblGirisKullanici.Name = "lblGirisKullanici";
+            lblGirisKullanici.Size = new Size(74, 15);
+            lblGirisKullanici.TabIndex = 0;
+            lblGirisKullanici.Text = "Kullanıcı Adı";
+            // 
+            // lblGirisSifre
+            // 
+            lblGirisSifre.AutoSize = true;
+            lblGirisSifre.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            lblGirisSifre.ForeColor = Color.DimGray;
+            lblGirisSifre.Location = new Point(15, 95);
+            lblGirisSifre.Name = "lblGirisSifre";
+            lblGirisSifre.Size = new Size(34, 15);
+            lblGirisSifre.TabIndex = 2;
+            lblGirisSifre.Text = "Şifre";
+            // 
+            // txtGirisSifre
+            // 
+            txtGirisSifre.BorderStyle = BorderStyle.FixedSingle;
+            txtGirisSifre.Font = new Font("Segoe UI", 10.5F);
+            txtGirisSifre.Location = new Point(15, 115);
+            txtGirisSifre.Name = "txtGirisSifre";
+            txtGirisSifre.PasswordChar = '●';
+            txtGirisSifre.Size = new Size(310, 26);
+            txtGirisSifre.TabIndex = 3;
+            // 
+            // btnGirisYap
+            // 
+            btnGirisYap.BackColor = Color.FromArgb(46, 125, 50);
+            btnGirisYap.FlatAppearance.BorderSize = 0;
+            btnGirisYap.FlatStyle = FlatStyle.Flat;
+            btnGirisYap.Font = new Font("Segoe UI", 10.5F, FontStyle.Bold);
+            btnGirisYap.ForeColor = Color.White;
+            btnGirisYap.Location = new Point(15, 175);
+            btnGirisYap.Name = "btnGirisYap";
+            btnGirisYap.Size = new Size(310, 42);
+            btnGirisYap.TabIndex = 4;
+            btnGirisYap.Text = "Giriş Yap";
+            btnGirisYap.UseVisualStyleBackColor = false;
+            btnGirisYap.Click += btnGirisYap_Click;
+            // 
+            // txtGirisKullanici
+            // 
+            txtGirisKullanici.BorderStyle = BorderStyle.FixedSingle;
+            txtGirisKullanici.Font = new Font("Segoe UI", 10.5F);
+            txtGirisKullanici.Location = new Point(15, 50);
+            txtGirisKullanici.Name = "txtGirisKullanici";
+            txtGirisKullanici.Size = new Size(310, 26);
+            txtGirisKullanici.TabIndex = 1;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -376,10 +376,10 @@ namespace ProjeNesne
             Text = "Giriş Paneli - Kampüs Sıfır Atık";
             panelCard.ResumeLayout(false);
             panelCard.PerformLayout();
-            pnlGiris.ResumeLayout(false);
-            pnlGiris.PerformLayout();
             pnlKayit.ResumeLayout(false);
             pnlKayit.PerformLayout();
+            pnlGiris.ResumeLayout(false);
+            pnlGiris.PerformLayout();
             ResumeLayout(false);
         }
 

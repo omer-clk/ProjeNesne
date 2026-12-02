@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Proje.Kullanicilar
 {
-    public class OgrenciClass : KullaniciClass
+    public class OgrenciClass : KullaniciClass, ICevreEtkisi
     {
         private string _ogrenciNo;
         public string OgrenciNo
@@ -71,7 +71,7 @@ namespace Proje.Kullanicilar
                 }
                 else 
                 {
-                    _bolum = value;
+                    _bolum = value.Trim();
                 }
             }
         }
@@ -137,6 +137,16 @@ namespace Proje.Kullanicilar
         public override string BilgiGoster()
         {
             return $"{base.BilgiGoster()} | No: {OgrenciNo} | {Bolum} | Puan: {MevcutPuan}";
+        }
+        public string CevreRaporuGetir()
+        {
+            return $"{AdSoyad} (Toplam Katkı) -> CO₂: {EngellenenCo2:0.0} kg | Su: {KurtarilanSu:0.0} L";
+        }
+        public void KatkiEkle(int puan, double co2, double su)
+        {
+            if (puan > 0) MevcutPuan += puan;
+            if (co2 > 0) EngellenenCo2 += co2;
+            if (su > 0) KurtarilanSu += su;
         }
     }
 }
