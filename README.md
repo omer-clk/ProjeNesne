@@ -1,4 +1,4 @@
-# 🌱 Kampüs Sıfır Atık Takip Sistemi
+#  Kampüs Sıfır Atık Takip Sistemi
 
 Üniversite kampüsündeki geri dönüştürülebilir atıkların (plastik, kağıt, cam, metal, pil ve elektronik atık) teslim süreçlerini yöneten, öğrencileri puan/kupon sistemiyle teşvik eden ve kazanılan çevresel etkiyi (engellenen CO₂ ve kurtarılan su) hesaplayan **C# (.NET 10) Windows Forms** masaüstü uygulamasıdır.
 
@@ -6,7 +6,7 @@ Bu proje, **Nesne Yönelimli Programlama (OOP)** dersi kapsamında temel OOP pre
 
 ---
 
-## 🎯 Projenin Amacı
+## Projenin Amacı
 
 - Kampüs içi atık teslim taleplerinin öğrenci ve görevli panelleri üzerinden uçtan uca takip edilmesi,
 - Her atık türünün kendi katsayı ve kurallarına göre **puan**, **engellenen CO₂ (kg)** ve **kurtarılan su (L)** değerlerinin hesaplanması,
@@ -14,9 +14,9 @@ Bu proje, **Nesne Yönelimli Programlama (OOP)** dersi kapsamında temel OOP pre
 
 ---
 
-## 🏗️ Çözüm ve OOP Mimarisi
+##  Çözüm ve OOP Mimarisi
 
-Çözüm (`ProjeNesne.slnx`) iki ayrı katmandan oluşmaktadır:
+Çözüm (`SifirAtikTakipSistemi.slnx`) iki ayrı katmandan oluşmaktadır:
 
 1. **`Proje.Kullanicilar` (Class Library - `net10.0`):** İş kuralları, doğrulamalar ve alan modelleri (arayüzden tamamen bağımsız).
 2. **`ProjeNesne` (Windows Forms - `net10.0-windows`):** Özel GDI+ tema bileşenleriyle (`Tema.cs`) tasarlanmış kullanıcı arayüzü.
@@ -36,24 +36,29 @@ Bu proje, **Nesne Yönelimli Programlama (OOP)** dersi kapsamında temel OOP pre
 
 ---
 
-## 🚀 Kurulum ve Çalıştırma
+##  Kurulum ve Çalıştırma
 
 ### Gereksinimler
 - **.NET 10 SDK** (Windows)
 - Visual Studio 2022 / 2026 (Windows Forms iş yükü ile) veya `dotnet` CLI
 
+### Hazır Çalıştırılabilir Dosya (.exe)
+Projeyi derlemeden doğrudan denemek için sağdaki **Releases** bölümünden `SifirAtikTakipSistemi.exe` dosyasını indirip çalıştırabilirsiniz. *(Sistemde **.NET 10 Windows Desktop Runtime** kurulu olmalıdır.)*
+
 ### Çalıştırma Adımları
 ```bash
 git clone https://github.com/omer-clk/Sifir-Atik-Takip-Sistemi.git
 cd Sifir-Atik-Takip-Sistemi
-dotnet build ProjeNesne.slnx
-dotnet run --project ProjeNesne/ProjeNesne.csproj
+dotnet build SifirAtikTakipSistemi.slnx
+dotnet run --project ProjeNesne/SifirAtikTakipSistemi.csproj
 ```
-*(Alternatif olarak `ProjeNesne.slnx` dosyasını Visual Studio ile açıp **F5** tuşuna basarak doğrudan çalıştırabilirsiniz.)*
+*(Alternatif olarak `SifirAtikTakipSistemi.slnx` dosyasını Visual Studio ile açıp **F5** tuşuna basarak doğrudan çalıştırabilirsiniz.)*
+
+
 
 ---
 
-## 🔑 Örnek Giriş Bilgileri
+##  Örnek Giriş Bilgileri
 
 Uygulama ilk açıldığında tüm özellikleri (filtreleme, talep onay/red, çevre raporu ve kupon geçmişi) hemen deneyimleyebilmeniz için örnek verilerle başlar:
 
