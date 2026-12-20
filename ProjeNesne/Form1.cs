@@ -159,6 +159,7 @@ namespace ProjeNesne
         // Tasarım ekranından eklenmeyen parçalar burada kodla ekleniyor
         private void TasarimiDuzenle()
         {
+            Tema.IkonUygula(this);
             // form genişletildi: solda yeşil tanıtım alanı, sağda giriş kartı
             ClientSize = new Size(800, 600);
             BackColor = Color.White;

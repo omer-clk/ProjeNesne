@@ -223,6 +223,15 @@ namespace ProjeNesne
             form.Controls.Add(kart);
             KartYap(kart);
         }
+        public static readonly Icon? UygulamaIkonu = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
+
+        public static void IkonUygula(Form form)
+        {
+            if (UygulamaIkonu != null)
+            {
+                form.Icon = UygulamaIkonu;
+            }
+        }
 
         // Soldaki koyu yeşil menü: üstte sistemin adı, altında kullanıcı, en altta çıkış butonu
         public static Panel SolMenuOlustur(Form form, string adSoyad, string altYazi, Button btnCikis)

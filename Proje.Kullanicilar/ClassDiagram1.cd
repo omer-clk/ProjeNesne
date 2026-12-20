@@ -25,7 +25,7 @@
   <Class Name="Proje.Kullanicilar.OgrenciClass">
     <Position X="4.75" Y="2" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>ABQgAgAAAYAAACBABAAAAAAADAAAAAAgAAAAAAQBAAA=</HashCode>
+      <HashCode>ABQgAgAAEYAAACBAJAAAAAAADAQAAAAgAAAAAAQBAAA=</HashCode>
       <FileName>OgrenciClass.cs</FileName>
     </TypeIdentifier>
     <Lollipop Position="0.617" />
@@ -72,10 +72,10 @@
       <FileName>AtikTurleri.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="Proje.Kullanicilar.AtikTuruClass" Collapsed="true">
+  <Class Name="Proje.Kullanicilar.AtikTuruClass">
     <Position X="14.5" Y="2.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAJAAgAAEAAAAAAEEAAAAAAAAAAAAoAAgBAAAAAABAA=</HashCode>
+      <HashCode>AAJAAgAAEAAAAgAEFAAAAAAAAAAAAoAAgBAAAAgABAA=</HashCode>
       <FileName>AtikTuruClass.cs</FileName>
     </TypeIdentifier>
   </Class>
@@ -84,6 +84,13 @@
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAEAAACAQAEAAAAAAAAEAAAAIAAAAA=</HashCode>
       <FileName>OdulClass.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Proje.Kullanicilar.AlinanOdulClass">
+    <Position X="17.5" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAQAAAQAEAAACAAAAAAAAEAAAAAAAAAAAAAA=</HashCode>
+      <FileName>AlinanOdulClass.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Interface Name="Proje.Kullanicilar.ICevreEtkisi">
@@ -98,6 +105,13 @@
     <TypeIdentifier>
       <HashCode>AQAAAAAAAAAAAAAAAAAAAAAgAAAAABAAAAAAAAAAAAA=</HashCode>
       <FileName>TalepDurumEnum.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="Proje.Kullanicilar.BirimEnum">
+    <Position X="18.75" Y="3.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAIAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>BirimEnum.cs</FileName>
     </TypeIdentifier>
   </Enum>
   <Font Name="Segoe UI" Size="9" />
