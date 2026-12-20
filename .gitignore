@@ -361,3 +361,15 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# İşletim sistemi ve farklı editör/IDE kalıntıları
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+.gemini/
+.cursor/
+
+# Yerel çalışma notları (repoya tekrar eklenmemesi için)
+YAPILANLAR.txt
