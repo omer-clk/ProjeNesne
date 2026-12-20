@@ -2,7 +2,7 @@ using Proje.Kullanicilar;
 
 namespace ProjeNesne
 {
-    // Puanla ödül alma penceresi. Tasarım ekranı yok, bütün kontroller kodla ekleniyor.
+    // Puanla ödül alma ve alınan kuponları görüntüleme penceresi. Tasarım ekranı yok, kontroller kodla ekleniyor.
     public class OdulForm : Form
     {
         private OgrenciClass aktifOgrenci;
@@ -11,6 +11,8 @@ namespace ProjeNesne
         private Label lblAciklama = new Label();
         private Button btnKullan = new Button();
         private Button btnKapat = new Button();
+        private DataGridView dgvKuponlar = new DataGridView();
+        private Label lblBosKupon = new Label();
 
         public OdulForm(OgrenciClass ogrenci)
         {
@@ -24,12 +26,13 @@ namespace ProjeNesne
             lstOduller.SelectedIndex = 0;
 
             PuanGuncelle();
+            KuponlariDoldur();
         }
 
         private void TasarimiDuzenle()
         {
-            Text = "Ödül Al";
-            ClientSize = new Size(420, 370);
+            Text = "Ödül Al & Kuponlarım";
+            ClientSize = new Size(500, 540);
             BackColor = Color.White;
             Font = Tema.Metin;
             FormBorderStyle = FormBorderStyle.FixedDialog;
@@ -41,48 +44,111 @@ namespace ProjeNesne
             lblBaslik.AutoSize = true;
             lblBaslik.Font = Tema.Baslik;
             lblBaslik.ForeColor = Tema.KoyuYazi;
-            lblBaslik.Location = new Point(18, 16);
+            lblBaslik.Location = new Point(20, 14);
             lblBaslik.Text = "Puanını ödüle çevir";
             Controls.Add(lblBaslik);
 
             lblPuan.AutoSize = true;
             lblPuan.Font = Tema.MetinKalin;
             lblPuan.ForeColor = Tema.Yesil;
-            lblPuan.Location = new Point(20, 50);
+            lblPuan.Location = new Point(22, 46);
             Controls.Add(lblPuan);
 
             lstOduller.BorderStyle = BorderStyle.FixedSingle;
-            lstOduller.Font = new Font("Segoe UI", 10F);
+            lstOduller.Font = Tema.Orta;
             lstOduller.IntegralHeight = false;
-            lstOduller.Location = new Point(20, 80);
-            lstOduller.Size = new Size(380, 160);
+            lstOduller.Location = new Point(20, 74);
+            lstOduller.Size = new Size(460, 132);
             lstOduller.SelectedIndexChanged += lstOduller_SelectedIndexChanged;
             Controls.Add(lstOduller);
 
             lblAciklama.Font = Tema.Metin;
             lblAciklama.ForeColor = Tema.GriYazi;
-            lblAciklama.Location = new Point(20, 250);
-            lblAciklama.Size = new Size(380, 40);
+            lblAciklama.Location = new Point(20, 214);
+            lblAciklama.Size = new Size(460, 36);
             Controls.Add(lblAciklama);
 
-            btnKullan.Location = new Point(20, 305);
-            btnKullan.Size = new Size(185, 42);
+            btnKullan.Location = new Point(20, 256);
+            btnKullan.Size = new Size(225, 40);
             btnKullan.Text = "Ödülü Kullan";
             Tema.ButonStili(btnKullan, Tema.Yesil);
             btnKullan.Click += btnKullan_Click;
             Controls.Add(btnKullan);
 
-            btnKapat.Location = new Point(215, 305);
-            btnKapat.Size = new Size(185, 42);
+            btnKapat.Location = new Point(255, 256);
+            btnKapat.Size = new Size(225, 40);
             btnKapat.Text = "Kapat";
             Tema.ButonStili(btnKapat, Tema.GriYazi);
             btnKapat.Click += btnKapat_Click;
             Controls.Add(btnKapat);
+
+            Panel cizgi = new Panel();
+            cizgi.BackColor = Tema.Kenarlik;
+            cizgi.Location = new Point(20, 312);
+            cizgi.Size = new Size(460, 1);
+            Controls.Add(cizgi);
+
+            Label lblKuponBaslik = new Label();
+            lblKuponBaslik.AutoSize = true;
+            lblKuponBaslik.Font = Tema.AltBaslik;
+            lblKuponBaslik.ForeColor = Tema.KoyuYazi;
+            lblKuponBaslik.Location = new Point(20, 324);
+            lblKuponBaslik.Text = "Aldığım Kuponlar";
+            Controls.Add(lblKuponBaslik);
+
+            dgvKuponlar.AllowUserToAddRows = false;
+            dgvKuponlar.AllowUserToDeleteRows = false;
+            dgvKuponlar.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvKuponlar.BackgroundColor = Color.White;
+            dgvKuponlar.BorderStyle = BorderStyle.FixedSingle;
+            dgvKuponlar.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
+            dgvKuponlar.EnableHeadersVisualStyles = false;
+            dgvKuponlar.Location = new Point(20, 352);
+            dgvKuponlar.MultiSelect = false;
+            dgvKuponlar.ReadOnly = true;
+            dgvKuponlar.RowHeadersVisible = false;
+            dgvKuponlar.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvKuponlar.Size = new Size(460, 168);
+
+            DataGridViewTextBoxColumn colTarih = new DataGridViewTextBoxColumn { HeaderText = "Tarih", FillWeight = 95 };
+            DataGridViewTextBoxColumn colOdul = new DataGridViewTextBoxColumn { HeaderText = "Ödül", FillWeight = 140 };
+            DataGridViewTextBoxColumn colPuan = new DataGridViewTextBoxColumn { HeaderText = "Puan", FillWeight = 55 };
+            DataGridViewTextBoxColumn colKod = new DataGridViewTextBoxColumn { HeaderText = "Kupon Kodu", FillWeight = 85 };
+            dgvKuponlar.Columns.AddRange(new DataGridViewColumn[] { colTarih, colOdul, colPuan, colKod });
+
+            Tema.TabloStili(dgvKuponlar);
+            Controls.Add(dgvKuponlar);
+
+            lblBosKupon.AutoSize = false;
+            lblBosKupon.BackColor = Color.White;
+            lblBosKupon.ForeColor = Tema.GriYazi;
+            lblBosKupon.Font = Tema.Metin;
+            lblBosKupon.TextAlign = ContentAlignment.MiddleCenter;
+            lblBosKupon.Location = new Point(20, 62);
+            lblBosKupon.Size = new Size(dgvKuponlar.Width - 40, 44);
+            lblBosKupon.Text = "Henüz alınmış kuponunuz bulunmuyor.";
+            dgvKuponlar.Controls.Add(lblBosKupon);
         }
 
         private void PuanGuncelle()
         {
             lblPuan.Text = "Mevcut puanınız: " + aktifOgrenci.MevcutPuan + " P";
+        }
+
+        private void KuponlariDoldur()
+        {
+            dgvKuponlar.Rows.Clear();
+            lblBosKupon.Visible = aktifOgrenci.AlinanOduller.Count == 0;
+
+            for (int i = aktifOgrenci.AlinanOduller.Count - 1; i >= 0; i--)
+            {
+                AlinanOdulClass kayit = aktifOgrenci.AlinanOduller[i];
+                dgvKuponlar.Rows.Add(
+                    kayit.AlinmaTarihi.ToString("dd.MM.yyyy HH:mm"),
+                    kayit.OdulAdi,
+                    kayit.HarcananPuan + " P",
+                    kayit.KuponKodu);
+            }
         }
 
         private void lstOduller_SelectedIndexChanged(object? sender, EventArgs e)
@@ -108,10 +174,10 @@ namespace ProjeNesne
 
             try
             {
-                aktifOgrenci.PuanHarca(odul.GerekliPuan); // puan yetmezse sınıf hata fırlatıyor
-                string kuponKodu = "KSA-" + new Random().Next(100000, 999999);
-                MessageBox.Show(odul.OdulAdi + " alındı.\nKupon kodunuz: " + kuponKodu, "Ödül", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                AlinanOdulClass alinan = aktifOgrenci.OdulAl(odul); // puan yetmezse sınıf hata fırlatıyor
                 PuanGuncelle();
+                KuponlariDoldur();
+                MessageBox.Show(odul.OdulAdi + " alındı.\nKupon kodunuz: " + alinan.KuponKodu, "Ödül", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (InvalidOperationException ex)
             {

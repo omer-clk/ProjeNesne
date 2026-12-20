@@ -1,51 +1,59 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
+using System;
 
 namespace Proje.Kullanicilar
 {
     public class AtikTalebiClass : ICevreEtkisi
     {
-        public int TalepId { get; set; }
-        public string OgrenciKullaniciAdi { get; set; }
-        public string OgrenciAdi { get; set; }
-        public string AtikTipi { get; set; }
+        public int TalepId { get; private set; }
+        public string OgrenciKullaniciAdi { get; private set; } = "";
+        public string OgrenciAdi { get; private set; } = "";
+        public string AtikTipi { get; private set; } = "";
+
         private double _miktar;
         public double Miktar
         {
-            get {  return _miktar; }
-            set
+            get { return _miktar; }
+            private set
             {
-                if (value <= 0)
-                    throw new ArgumentException("Atık miktarı 0'dan büyük olmalıdır!");
-                else
+                if (double.IsNaN(value) || double.IsInfinity(value) || value <= 0)
                 {
-                    _miktar = value;
+                    throw new ArgumentException("Atık miktarı 0'dan büyük olmalıdır!");
                 }
+                _miktar = value;
             }
         }
 
-        public string Birim { get; set; }
-        public string TeslimNoktasi { get; set; }
+        public BirimEnum Birim { get; private set; }
+        public string TeslimNoktasi { get; private set; } = "";
+
         private int _kazanilicakPuan;
         public int KazanilicakPuan
         {
             get => _kazanilicakPuan;
-            set => _kazanilicakPuan = value < 0 ? 0 : value;
+            private set
+            {
+                if (value <= 0)
+                {
+                    throw new ArgumentException("Girilen miktar puan kazanmak için çok düşük (en az 1 puan olmalıdır)!");
+                }
+                _kazanilicakPuan = value;
+            }
         }
+
         private double _engellenenCo2;
         public double EngellenenCo2
         {
             get => _engellenenCo2;
-            set => _engellenenCo2 = value < 0 ? 0 : value;
+            private set => _engellenenCo2 = (double.IsNaN(value) || double.IsInfinity(value) || value < 0) ? 0 : value;
         }
+
         private double _kurtarilanSu;
         public double KurtarilanSu
         {
             get => _kurtarilanSu;
-            set => _kurtarilanSu = value < 0 ? 0 : value;
+            private set => _kurtarilanSu = (double.IsNaN(value) || double.IsInfinity(value) || value < 0) ? 0 : value;
         }
+
         // durum dışarıdan değiştirilemiyor, sadece Onayla() ve Reddet() ile değişiyor
         public TalepDurumEnum TalepDurumu { get; private set; }
 
@@ -63,34 +71,76 @@ namespace Proje.Kullanicilar
             }
         }
 
-        public DateTime TalepTarihi { get; set; }
+        public DateTime TalepTarihi { get; private set; }
 
-        //Default Constructor
+        // Default Constructor
         public AtikTalebiClass()
         {
             TalepDurumu = TalepDurumEnum.Beklemede;
             TalepTarihi = DateTime.Now;
         }
 
-        public AtikTalebiClass(int talepId, string ogrenciKullaniciAdi, string ogrenciAdi, string atikTipi, double miktar, string birim, string teslimNoktasi, int kazanilicakPuan, double engellenenCo2, double kurtarilanSu)
+        // Nesne yönelimli kurucu: puan, CO2 ve su değerlerini doğrudan AtikTuruClass üzerinden hesaplar
+        public AtikTalebiClass(int talepId, OgrenciClass ogrenci, AtikTuruClass atikTuru, double miktar, BirimEnum birim, string teslimNoktasi, DateTime? talepTarihi = null)
+            : this(
+                talepId,
+                ogrenci?.KullaniciAdi ?? throw new ArgumentNullException(nameof(ogrenci)),
+                ogrenci.AdSoyad,
+                atikTuru?.Ad ?? throw new ArgumentNullException(nameof(atikTuru)),
+                miktar,
+                birim,
+                teslimNoktasi,
+                atikTuru.PuanHesapla(miktar, birim),
+                atikTuru.Co2Hesapla(miktar, birim),
+                atikTuru.SuHesapla(miktar, birim),
+                talepTarihi)
         {
+        }
+
+        public AtikTalebiClass(int talepId, string ogrenciKullaniciAdi, string ogrenciAdi, string atikTipi, double miktar, BirimEnum birim, string teslimNoktasi, int kazanilicakPuan, double engellenenCo2, double kurtarilanSu, DateTime? talepTarihi = null)
+        {
+            if (talepId <= 0)
+            {
+                throw new ArgumentException("Talep numarası 0'dan büyük olmalıdır!");
+            }
+            if (string.IsNullOrWhiteSpace(ogrenciKullaniciAdi))
+            {
+                throw new ArgumentException("Öğrenci kullanıcı adı boş bırakılamaz!");
+            }
+            if (string.IsNullOrWhiteSpace(ogrenciAdi))
+            {
+                throw new ArgumentException("Öğrenci adı boş bırakılamaz!");
+            }
+            if (string.IsNullOrWhiteSpace(atikTipi))
+            {
+                throw new ArgumentException("Atık tipi boş bırakılamaz!");
+            }
+            if (string.IsNullOrWhiteSpace(teslimNoktasi))
+            {
+                throw new ArgumentException("Teslim noktası boş bırakılamaz!");
+            }
+
+            AtikTuruClass.MiktarDogrula(miktar, birim);
+
             this.TalepId = talepId;
-            this.OgrenciKullaniciAdi = ogrenciKullaniciAdi;
-            this.OgrenciAdi = ogrenciAdi;
-            this.AtikTipi = atikTipi;
+            this.OgrenciKullaniciAdi = ogrenciKullaniciAdi.Trim();
+            this.OgrenciAdi = ogrenciAdi.Trim();
+            this.AtikTipi = atikTipi.Trim();
             this.Miktar = miktar;
             this.Birim = birim;
-            this.TeslimNoktasi = teslimNoktasi;
+            this.TeslimNoktasi = teslimNoktasi.Trim();
             this.KazanilicakPuan = kazanilicakPuan;
             this.EngellenenCo2 = engellenenCo2;
             this.KurtarilanSu = kurtarilanSu;
             this.TalepDurumu = TalepDurumEnum.Beklemede;
-            this.TalepTarihi = DateTime.Now;
+            this.TalepTarihi = talepTarihi ?? DateTime.Now;
         }
+
         public string CevreRaporuGetir()
         {
-            return $"{AtikTipi} ({Miktar} {Birim}) -> CO₂: {EngellenenCo2:0.0} kg | Su: {KurtarilanSu:0.0} L";
+            return $"{AtikTipi} ({Miktar:0.##} {Birim}) -> CO₂: {EngellenenCo2:0.0} kg | Su: {KurtarilanSu:0.0} L";
         }
+
         // sadece bekleyen talep onaylanıp reddedilebilir
         public void Onayla()
         {
@@ -109,5 +159,5 @@ namespace Proje.Kullanicilar
             }
             TalepDurumu = TalepDurumEnum.Reddedildi;
         }
-    }   
+    }
 }

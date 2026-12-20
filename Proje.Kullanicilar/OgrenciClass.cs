@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,7 +6,7 @@ namespace Proje.Kullanicilar
 {
     public class OgrenciClass : KullaniciClass, ICevreEtkisi
     {
-        private string _ogrenciNo;
+        private string _ogrenciNo = "";
         public string OgrenciNo
         {
             get
@@ -29,7 +29,7 @@ namespace Proje.Kullanicilar
                 }
             }
         }
-        private string _telefonNo;
+        private string _telefonNo = "";
         public string TelefonNo
         {
             get {  return _telefonNo; }
@@ -59,7 +59,7 @@ namespace Proje.Kullanicilar
             }
         }
 
-        private string _bolum;
+        private string _bolum = "";
         public string Bolum
         {
             get { return _bolum; }
@@ -78,8 +78,8 @@ namespace Proje.Kullanicilar
         private int _mevcutPuan;
         public int MevcutPuan
         {
-            get {return _mevcutPuan; }
-            set
+            get { return _mevcutPuan; }
+            private set
             {
                 if (value < 0)
                     _mevcutPuan = 0;
@@ -91,26 +91,30 @@ namespace Proje.Kullanicilar
         public double EngellenenCo2
         {
             get { return _engellenenCo2; }
-            set
+            private set
             {
-                if (value < 0)
+                if (double.IsNaN(value) || double.IsInfinity(value) || value < 0)
                     _engellenenCo2 = 0;
                 else
-                   _engellenenCo2 = value;
+                    _engellenenCo2 = value;
             }
         }
         private double _kurtarilanSu;
         public double KurtarilanSu
         {
-            get {return _kurtarilanSu; }
-            set
+            get { return _kurtarilanSu; }
+            private set
             {
-                if (value < 0)
+                if (double.IsNaN(value) || double.IsInfinity(value) || value < 0)
                     _kurtarilanSu = 0;
                 else
                     _kurtarilanSu = value;
             }
         }
+
+        private readonly List<AlinanOdulClass> _alinanOduller = new List<AlinanOdulClass>();
+        // Dışarıdan doğrudan Add/Clear yapılamaması için salt-okunur liste olarak açılıyor
+        public IReadOnlyList<AlinanOdulClass> AlinanOduller => _alinanOduller.AsReadOnly();
 
         public override string RolGetir()
         {
@@ -145,8 +149,8 @@ namespace Proje.Kullanicilar
         public void KatkiEkle(int puan, double co2, double su)
         {
             if (puan > 0) MevcutPuan += puan;
-            if (co2 > 0) EngellenenCo2 += co2;
-            if (su > 0) KurtarilanSu += su;
+            if (!double.IsNaN(co2) && !double.IsInfinity(co2) && co2 > 0) EngellenenCo2 += co2;
+            if (!double.IsNaN(su) && !double.IsInfinity(su) && su > 0) KurtarilanSu += su;
         }
         public void PuanHarca(int puan)
         {
@@ -159,6 +163,18 @@ namespace Proje.Kullanicilar
                 throw new InvalidOperationException($"Yetersiz puan! Gerekli: {puan} P, Mevcut: {MevcutPuan} P");
             }
             MevcutPuan -= puan;
+        }
+        public AlinanOdulClass OdulAl(OdulClass odul, DateTime? tarih = null)
+        {
+            if (odul == null)
+            {
+                throw new ArgumentNullException(nameof(odul));
+            }
+            PuanHarca(odul.GerekliPuan);
+            string kuponKodu = "KSA-" + Random.Shared.Next(100000, 1_000_000);
+            AlinanOdulClass kayit = new AlinanOdulClass(odul.OdulAdi, odul.GerekliPuan, kuponKodu, tarih);
+            _alinanOduller.Add(kayit);
+            return kayit;
         }
     }
 }

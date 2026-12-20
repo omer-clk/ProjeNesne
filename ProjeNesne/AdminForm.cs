@@ -12,6 +12,7 @@ namespace ProjeNesne
     public partial class AdminForm : Form
     {
         private GorevliClass aktifGorevli; // giriş yapan görevli
+        private Label lblBosTalepler = new Label();
 
         public AdminForm(GorevliClass gorevli)
         {
@@ -71,19 +72,32 @@ namespace ProjeNesne
             // talep seçilmeden butonlar basılamasın
             btnOnayla.Enabled = false;
             btnReddet.Enabled = false;
+
+            // filtre sonucunda talep yoksa tablo ortasında görünecek bilgi yazısı
+            lblBosTalepler.AutoSize = false;
+            lblBosTalepler.BackColor = Color.White;
+            lblBosTalepler.ForeColor = Tema.GriYazi;
+            lblBosTalepler.Font = Tema.Metin;
+            lblBosTalepler.TextAlign = ContentAlignment.MiddleCenter;
+            lblBosTalepler.Location = new Point(20, 115);
+            lblBosTalepler.Size = new Size(dgvTalepler.Width - 40, 50);
+            lblBosTalepler.Text = "Seçili filtreye uygun talep bulunmuyor.";
+            dgvTalepler.Controls.Add(lblBosTalepler);
         }
 
-        // Filtreye uyan talepler tabloya, toplamlar üstteki kartlara yazılıyor
+        // Filtreye uyan talepler tabloya (en yeni en üstte), toplamlar üstteki kartlara yazılıyor
         private void TalepleriListele()
         {
             dgvTalepler.Rows.Clear();
+            lblBosTalepler.Visible = true;
 
             int bekleyen = 0;
             double toplamCo2 = 0;
             double toplamSu = 0;
 
-            foreach (AtikTalebiClass t in Form1.Talepler)
+            for (int i = Form1.Talepler.Count - 1; i >= 0; i--)
             {
+                AtikTalebiClass t = Form1.Talepler[i];
                 if (t.TalepDurumu == TalepDurumEnum.Beklemede)
                 {
                     bekleyen++;
@@ -99,8 +113,9 @@ namespace ProjeNesne
                     continue;
                 }
 
+                lblBosTalepler.Visible = false;
                 // durum sütununun rengini Tema.DurumEtiketiEkle çiziyor
-                dgvTalepler.Rows.Add(t.TalepId, t.OgrenciAdi, t.AtikTipi, t.Miktar + " " + t.Birim, t.TeslimNoktasi, t.KazanilicakPuan, t.DurumMetni);
+                dgvTalepler.Rows.Add(t.TalepId, t.OgrenciAdi, t.AtikTipi, t.Miktar.ToString("0.##") + " " + t.Birim, t.TeslimNoktasi, t.KazanilicakPuan, t.DurumMetni);
             }
 
             lblBekleyen.Text = bekleyen.ToString();
@@ -164,24 +179,32 @@ namespace ProjeNesne
                 MessageBox.Show("Lütfen tablodan bir talep seçin.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
+            OgrenciClass? hedefOgrenci = null;
+            foreach (KullaniciClass k in Form1.Kullanicilar)
+            {
+                if (k is OgrenciClass ogrenci && ogrenci.KullaniciAdi.Equals(talep.OgrenciKullaniciAdi, StringComparison.OrdinalIgnoreCase))
+                {
+                    hedefOgrenci = ogrenci;
+                    break;
+                }
+            }
+
+            if (hedefOgrenci == null)
+            {
+                MessageBox.Show("Talebin sahibi olan öğrenci bulunamadı.", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             try
             {
                 talep.Onayla(); // talep beklemede değilse sınıf hata fırlatıyor
+                hedefOgrenci.KatkiEkle(talep.KazanilicakPuan, talep.EngellenenCo2, talep.KurtarilanSu);
             }
             catch (InvalidOperationException ex)
             {
                 MessageBox.Show(ex.Message, "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
-            }
-
-            // talebin sahibi olan öğrenciye puan ve çevre katkısı ekleniyor
-            foreach (KullaniciClass k in Form1.Kullanicilar)
-            {
-                if (k is OgrenciClass ogrenci && ogrenci.KullaniciAdi == talep.OgrenciKullaniciAdi)
-                {
-                    ogrenci.KatkiEkle(talep.KazanilicakPuan, talep.EngellenenCo2, talep.KurtarilanSu);
-                    break;
-                }
             }
 
             TalepleriListele();

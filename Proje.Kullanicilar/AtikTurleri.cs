@@ -55,7 +55,7 @@ namespace Proje.Kullanicilar
         public override double SuKatsayisi => 10;
 
         // pil tehlikeli atık, ayrı toplanması teşvik edilsin diye %50 fazla puan veriyor
-        public override int PuanHesapla(double miktar, string birim)
+        public override int PuanHesapla(double miktar, BirimEnum birim)
         {
             return (int)Math.Round(base.PuanHesapla(miktar, birim) * 1.5);
         }

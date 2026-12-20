@@ -1,24 +1,78 @@
 using Proje.Kullanicilar;
 
-
 namespace ProjeNesne
 {
     public partial class Form1 : Form
     {
         public static List<KullaniciClass> Kullanicilar = new List<KullaniciClass>(); // program kapanana kadar hafızada sabit
-        public static List<AtikTalebiClass> Talepler = new List<AtikTalebiClass>(); // öğrenci ve görevli paneli aynı listeyi kullanıyor
+        public static List<AtikTalebiClass> Talepler = new List<AtikTalebiClass>();   // öğrenci ve görevli paneli aynı listeyi kullanıyor
+        private static int _sonTalepId = 0;
+
         private CheckBox chkSifreGoster = new CheckBox(); // bu ikisi tasarım ekranında yok, TasarimiDuzenle içinde ekleniyor
         private Label lblSifreGucu = new Label();
+
+        public static int YeniTalepId()
+        {
+            return ++_sonTalepId;
+        }
+
         public Form1()
         {
             InitializeComponent();
             TasarimiDuzenle();
             if (Kullanicilar.Count == 0)
             {
-                // şifre kuralı en az 8 karakter olduğu için örnek şifreler de 8 karakter
-                Kullanicilar.Add(new OgrenciClass("ogrenci1", "12345678", "Ali", "1234", "Bilgisayar Mühendisliği", "555-123-4567"));
-                Kullanicilar.Add(new GorevliClass("gorevli1", "56781234", "Yaşar", "Geri Dönüşüm Merkezi", "Saha Personeli"));
+                OrnekVerileriYukle();
             }
+        }
+
+        // Sunumda tüm özelliklerin (filtreler, çevre raporu, ödül/kupon alma) hemen test edilebilmesi için başlangıç verileri
+        private static void OrnekVerileriYukle()
+        {
+            OgrenciClass ogr1 = new OgrenciClass("ogrenci1", "12345678", "Ali Yılmaz", "220501001", "Bilgisayar Mühendisliği", "0555-123-4567");
+            OgrenciClass ogr2 = new OgrenciClass("ogrenci2", "12345678", "Zeynep Kaya", "220501014", "Çevre Mühendisliği", "0532-410-2233");
+            OgrenciClass ogr3 = new OgrenciClass("ogrenci3", "12345678", "Mehmet Demir", "230502008", "Elektrik-Elektronik Mühendisliği", "0544-320-1188");
+            OgrenciClass ogr4 = new OgrenciClass("ogrenci4", "12345678", "Elif Şahin", "230503019", "Endüstri Mühendisliği", "0505-612-9900");
+
+            GorevliClass grv1 = new GorevliClass("gorevli1", "56781234", "Yaşar Aydın", "Geri Dönüşüm Merkezi", "Saha Personeli");
+            GorevliClass grv2 = new GorevliClass("gorevli2", "56781234", "Ayşe Çelik", "Merkezi Kütüphane", "Birim Sorumlusu");
+
+            Kullanicilar.AddRange(new KullaniciClass[] { ogr1, ogr2, ogr3, ogr4, grv1, grv2 });
+
+            DateTime simdi = DateTime.Now;
+
+            // Onaylanmış örnek talepler (öğrencilerin puan, CO2 ve su değerlerine otomatik yansır)
+            OrnekTalepEkle(ogr1, new PlastikAtik(), 4.5, BirimEnum.Kg, "Geri Dönüşüm Merkezi", TalepDurumEnum.Onaylandi, simdi.AddDays(-4).AddHours(-2));
+            OrnekTalepEkle(ogr1, new ElektronikAtik(), 6, BirimEnum.Adet, "Mühendislik Fakültesi", TalepDurumEnum.Onaylandi, simdi.AddDays(-3).AddHours(1));
+            OrnekTalepEkle(ogr1, new PilAtik(), 10, BirimEnum.Adet, "Merkezi Kütüphane", TalepDurumEnum.Onaylandi, simdi.AddDays(-2));
+            OrnekTalepEkle(ogr2, new MetalAtik(), 6.0, BirimEnum.Kg, "Geri Dönüşüm Merkezi", TalepDurumEnum.Onaylandi, simdi.AddDays(-2).AddHours(3));
+            OrnekTalepEkle(ogr3, new KagitAtik(), 12.5, BirimEnum.Kg, "Merkezi Kütüphane", TalepDurumEnum.Onaylandi, simdi.AddDays(-1).AddHours(-4));
+
+            // Reddedilmiş örnek talep
+            OrnekTalepEkle(ogr1, new CamAtik(), 2, BirimEnum.Adet, "Yemekhane Girişi", TalepDurumEnum.Reddedildi, simdi.AddDays(-1).AddHours(1));
+
+            // Görevli ekranında hemen onaylanabilecek / reddedilebilecek bekleyen talepler
+            OrnekTalepEkle(ogr1, new KagitAtik(), 2.5, BirimEnum.Kg, "Merkezi Kütüphane", TalepDurumEnum.Beklemede, simdi.AddHours(-3));
+            OrnekTalepEkle(ogr3, new PilAtik(), 20, BirimEnum.Adet, "Mühendislik Fakültesi", TalepDurumEnum.Beklemede, simdi.AddHours(-2));
+            OrnekTalepEkle(ogr4, new PlastikAtik(), 3.2, BirimEnum.Kg, "Yemekhane Girişi", TalepDurumEnum.Beklemede, simdi.AddMinutes(-45));
+
+            // ogrenci1 için kupon geçmişini hemen gösterecek 1 örnek ödül kullanımı
+            ogr1.OdulAl(new OdulClass("Kütüphane Kahve Kuponu", 100, "Kütüphane kafeteryasında geçerli bir kahve."), simdi.AddDays(-1).AddHours(4));
+        }
+
+        private static void OrnekTalepEkle(OgrenciClass ogrenci, AtikTuruClass tur, double miktar, BirimEnum birim, string nokta, TalepDurumEnum durum, DateTime tarih)
+        {
+            AtikTalebiClass talep = new AtikTalebiClass(YeniTalepId(), ogrenci, tur, miktar, birim, nokta, tarih);
+            if (durum == TalepDurumEnum.Onaylandi)
+            {
+                talep.Onayla();
+                ogrenci.KatkiEkle(talep.KazanilicakPuan, talep.EngellenenCo2, talep.KurtarilanSu);
+            }
+            else if (durum == TalepDurumEnum.Reddedildi)
+            {
+                talep.Reddet();
+            }
+            Talepler.Add(talep);
         }
 
         private void btnTabGiris_Click(object sender, EventArgs e)
@@ -56,12 +110,19 @@ namespace ProjeNesne
 
         private void btnKayitOl_Click(object sender, EventArgs e)
         {
+            string girilenKullaniciAdi = txtKayitKullanici.Text.Trim();
+            string girilenOgrNo = txtKayitOgrNo.Text.Trim();
+
             foreach (KullaniciClass k in Kullanicilar)
             {
-                if (k.KullaniciAdi.Equals(txtKayitKullanici.Text.Trim(), StringComparison.OrdinalIgnoreCase))
+                if (!string.IsNullOrEmpty(girilenKullaniciAdi) && k.KullaniciAdi.Equals(girilenKullaniciAdi, StringComparison.OrdinalIgnoreCase))
                 {
-                    MessageBox.Show("Bu kullanıcı adı zaten mevcut. Lütfen başka bir kullanıcı adı seçin.", "Kayıt Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error); 
-                    // Büyük/küçük harf ve boşlukları yok sayarak aynı kullanıcı adı var mı kontrol 
+                    MessageBox.Show("Bu kullanıcı adı zaten mevcut. Lütfen başka bir kullanıcı adı seçin.", "Kayıt Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+                if (k is OgrenciClass mevcutOgrenci && !string.IsNullOrEmpty(girilenOgrNo) && mevcutOgrenci.OgrenciNo.Equals(girilenOgrNo, StringComparison.OrdinalIgnoreCase))
+                {
+                    MessageBox.Show("Bu öğrenci numarası ile kayıtlı bir hesap zaten mevcut.", "Kayıt Hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
             }
@@ -111,8 +172,8 @@ namespace ProjeNesne
             Controls.Add(pnlSol);
 
             SolYaziEkle(pnlSol, "KAMPÜS SIFIR ATIK", Tema.MetinKalin, acikYazi, 40, 20);
-            SolYaziEkle(pnlSol, "Atığını teslim et,\npuan kazan.", new Font("Segoe UI Semibold", 22F), Color.White, 150, 90);
-            SolYaziEkle(pnlSol, "Geri dönüştürdüğün her atık puana,\nher puan ödüle dönüşür.", new Font("Segoe UI", 10F), acikYazi, 250, 44);
+            SolYaziEkle(pnlSol, "Atığını teslim et,\npuan kazan.", Tema.Slogan, Color.White, 150, 90);
+            SolYaziEkle(pnlSol, "Geri dönüştürdüğün her atık puana,\nher puan ödüle dönüşür.", Tema.Orta, acikYazi, 250, 44);
             AdimEkle(pnlSol, "1", "Atığını teslim noktasına götür", 330);
             AdimEkle(pnlSol, "2", "Görevli talebini onaylasın", 370);
             AdimEkle(pnlSol, "3", "Puanını ödüle çevir", 410);
@@ -164,7 +225,7 @@ namespace ProjeNesne
 
             // kayıt ekranında şifre kutusunun altındaki yazı
             lblSifreGucu.AutoSize = true;
-            lblSifreGucu.Font = new Font("Segoe UI Semibold", 8F);
+            lblSifreGucu.Font = Tema.KucukKalin;
             lblSifreGucu.Location = new Point(15, 299);
             pnlKayit.Controls.Add(lblSifreGucu);
             btnKayitOl.Top = 324; // yazıya yer açmak için buton biraz aşağı alındı
@@ -204,7 +265,7 @@ namespace ProjeNesne
             Tema.Yuvarlat(lblNumara, 13);
 
             Label lblYazi = new Label();
-            lblYazi.Font = new Font("Segoe UI", 10F);
+            lblYazi.Font = Tema.Orta;
             lblYazi.ForeColor = Color.White;
             lblYazi.Location = new Point(76, y + 3);
             lblYazi.Size = new Size(250, 22);
@@ -229,7 +290,12 @@ namespace ProjeNesne
         private void txtKayitSifre_TextChanged(object? sender, EventArgs e)
         {
             string sifre = txtKayitSifre.Text;
-            if (sifre.Length < 8)
+            if (sifre.Contains(" "))
+            {
+                lblSifreGucu.Text = "Şifre boşluk karakteri içeremez";
+                lblSifreGucu.ForeColor = Tema.Kirmizi;
+            }
+            else if (sifre.Length < 8)
             {
                 lblSifreGucu.Text = "En az 8 karakter olmalı (" + sifre.Length + "/8)";
                 lblSifreGucu.ForeColor = Tema.Kirmizi;
@@ -293,6 +359,10 @@ namespace ProjeNesne
 
         private void Panel_FormClosed(object? sender, FormClosedEventArgs e)
         {
+            if (sender is Form kapananPanel)
+            {
+                kapananPanel.FormClosed -= Panel_FormClosed;
+            }
             // panelden çıkış yapılınca giriş ekranı geri geliyor
             this.Show();
         }

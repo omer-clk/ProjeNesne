@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,13 +6,13 @@ namespace Proje.Kullanicilar
 {
     public class GorevliClass : KullaniciClass
     {
-        private string _gorevYeri;
+        private string _gorevYeri = "";
         public string GorevYeri
         {
-            get {return _gorevYeri; }
+            get { return _gorevYeri; }
             set
             {
-                if(string.IsNullOrWhiteSpace(value))
+                if (string.IsNullOrWhiteSpace(value))
                 {
                     throw new ArgumentException("Görev yeri Boş bırakılamaz");
                 }
@@ -22,7 +22,7 @@ namespace Proje.Kullanicilar
                 }
             }
         }
-        private string _gorevliTipi;
+        private string _gorevliTipi = "Saha Personeli";
         public string GorevliTipi
         {
             get { return _gorevliTipi; }
