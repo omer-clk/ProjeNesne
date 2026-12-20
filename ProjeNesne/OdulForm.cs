@@ -31,6 +31,7 @@ namespace ProjeNesne
 
         private void TasarimiDuzenle()
         {
+            Tema.IkonUygula(this);
             Text = "Ödül Al & Kuponlarım";
             ClientSize = new Size(500, 540);
             BackColor = Color.White;

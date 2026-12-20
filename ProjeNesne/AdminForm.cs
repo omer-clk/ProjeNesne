@@ -26,6 +26,7 @@ namespace ProjeNesne
         // Tasarım ekranından eklenmeyen parçalar burada kodla ekleniyor
         private void TasarimiDuzenle()
         {
+            Tema.IkonUygula(this);
             // sol menüye ve kartlara yer açmak için form büyütüldü, alttaki kontroller 80 piksel aşağı alındı
             ClientSize = new Size(830 + Tema.MenuGenislik, 600);
             lblTabloBaslik.Top += 80;
