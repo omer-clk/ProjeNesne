@@ -14,6 +14,17 @@ Bu proje, **Nesne Yönelimli Programlama (OOP)** dersi kapsamında temel OOP pre
 
 ---
 
+##  Ekran Görüntüleri
+
+<img width="802" height="632" alt="01_Giris_Ekrani" src="https://github.com/user-attachments/assets/250733a9-0d51-4681-9ce8-2be58e467e6c" />
+<img width="1042" height="632" alt="02_Ogrenci_Paneli" src="https://github.com/user-attachments/assets/1b546745-0ef7-4a1b-b595-874c42445ff7" />
+<img width="502" height="572" alt="03_Odul_Al_Kuponlarim" src="https://github.com/user-attachments/assets/14dd39d8-a796-47af-bc3c-38c0da56803d" />
+<img width="1042" height="632" alt="04_Gorevli_Paneli" src="https://github.com/user-attachments/assets/bea70537-8cd0-4e4f-a129-972eb9942a7d" />
+
+
+
+
+
 ##  Çözüm ve OOP Mimarisi
 
 Çözüm (`SifirAtikTakipSistemi.slnx`) iki ayrı katmandan oluşmaktadır:
